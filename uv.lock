@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -168,6 +168,7 @@ dependencies = [
     { name = "blackjax" },
     { name = "diffrax" },
     { name = "dm-tree" },
+    { name = "equinox" },
     { name = "jax" },
     { name = "jupyter" },
     { name = "optimistix" },
@@ -187,6 +188,7 @@ requires-dist = [
     { name = "blackjax", specifier = ">=1.2.5" },
     { name = "diffrax", specifier = ">=0.7.0" },
     { name = "dm-tree", specifier = ">=0.1.9" },
+    { name = "equinox", specifier = ">=0.12.2" },
     { name = "jax", specifier = ">=0.6.2" },
     { name = "jupyter", specifier = ">=1.0.0" },
     { name = "optimistix", specifier = ">=0.0.10" },

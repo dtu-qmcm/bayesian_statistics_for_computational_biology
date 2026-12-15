@@ -11,6 +11,7 @@ dependencies = [
     "blackjax>=1.2.5",
     "diffrax>=0.7.0",
     "dm-tree>=0.1.9",
+    "equinox>=0.12.2",
     "jax>=0.6.2",
     "jupyter>=1.0.0",
     "optimistix>=0.0.10",
