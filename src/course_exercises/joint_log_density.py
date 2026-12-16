@@ -6,7 +6,11 @@ from jax import numpy as jnp
 from jaxtyping import Array, Float, ScalarLike
 
 Y0: Float[Array, "3"] = jnp.array([0.01, 0.5, 0.0])
-TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.array([0.01, 0.05, 0.5, 0.8, 1.5])
+TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(
+    start=0.01,
+    stop=4.1,
+    num=50,
+)
 S_F: ScalarLike = 0.5
 VOLUME: ScalarLike = 2.0
 
