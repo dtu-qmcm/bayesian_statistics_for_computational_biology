@@ -5,6 +5,8 @@ from diffrax import Dopri5, ODETerm, SaveAt, diffeqsolve
 from jax import numpy as jnp
 from jaxtyping import Array, Float, ScalarLike
 
+from jax.scipy.stats import norm
+
 Y0: Float[Array, "3"] = jnp.array([0.01, 0.5, 0.0])
 TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(
     start=0.01,
@@ -13,6 +15,7 @@ TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(
 )
 S_F: ScalarLike = 0.5
 VOLUME: ScalarLike = 2.0
+SIGMA_Y: ScalarLike = 0.2
 
 
 class Parameters(eqx.Module):
@@ -69,11 +72,18 @@ def get_expected_data(parameters: Parameters) -> Data:
 
 
 def get_log_prior(parameters: Parameters) -> ScalarLike:
-    raise NotImplementedError
+    lprior_mu_max = norm.logpdf(jnp.log(parameters.mu_max),loc=jnp.log(1.5), scale=0.1)- jnp.log(parameters.mu_max) 
+    lprior_ks = norm.logpdf(jnp.log(parameters.ks),loc=jnp.log(0.25), scale=0.5) - jnp.log(parameters.ks) 
+    lprior_production_rate = norm.logpdf(jnp.log(parameters.production_rate),loc=jnp.log(0.3), scale=1) - jnp.log(parameters.production_rate) 
+    lprior_Y_xs = norm.logpdf(jnp.log(parameters.Y_xs),loc=jnp.log(0.5), scale=0.5) - jnp.log(parameters.Y_xs) 
+    lprior_Y_ps = norm.logpdf(jnp.log(parameters.Y_ps),loc=jnp.log(0.8), scale=0.2) - jnp.log(parameters.Y_ps) 
+    lprior = lprior_mu_max+lprior_ks+lprior_production_rate+lprior_Y_xs+lprior_Y_ps
+    return lprior
 
 
 def get_log_likelihood(observed_data: Data, expected_data: Data) -> ScalarLike:
-    raise NotImplementedError
+    log_lik = norm.logpdf(jnp.log(observed_data.y), loc=jnp.log(expected_data.y), scale=SIGMA_Y)
+    return log_lik.sum()
 
 
 def joint_log_density(parameters: Parameters, observed_data: Data) -> ScalarLike:
