@@ -11,6 +11,7 @@ Y0: Float[Array, "3"] = jnp.array([0.01, 0.5, 0.0])
 TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.array([0.01, 0.05, 0.5, 0.8, 1.5])
 S_F: ScalarLike = 0.5
 VOLUME: ScalarLike = 2.0
+SIGMA_Y: ScalarLike = 0.2
 
 
 class Parameters(eqx.Module):
@@ -77,7 +78,8 @@ def get_log_prior(parameters: Parameters) -> ScalarLike:
 
 
 def get_log_likelihood(observed_data: Data, expected_data: Data) -> ScalarLike:
-    raise NotImplementedError
+    log_lik = norm.logpdf(jnp.log(observed_data.y), loc=jnp.log(expected_data.y), scale=SIGMA_Y)
+    return log_lik.sum()
 
 
 def joint_log_density(parameters: Parameters, observed_data: Data) -> ScalarLike:
