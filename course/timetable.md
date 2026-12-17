@@ -146,3 +146,9 @@ Time | Activity
 ## Week 3
 
 In week 3 you will analyse some data using Bayesian statistics, write up and submit the results as a report, then present your work to the group.
+
+You can book meetings with the teachers during the week.
+
+### Friday January 22
+
+10:00-11:30 Present your finished work to the group
