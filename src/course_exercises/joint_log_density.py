@@ -8,12 +8,8 @@ from jaxtyping import Array, Float, ScalarLike
 from jax.scipy.stats import norm
 
 Y0: Float[Array, "3"] = jnp.array([0.01, 0.5, 0.0])
-TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(
-    start=0.01,
-    stop=4.1,
-    num=50,
-)
-S_F: ScalarLike = 0.5
+#TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.array([0.01, 0.05, 0.5, 0.8, 1.5])
+TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(0.01, 8.0, 10)
 VOLUME: ScalarLike = 2.0
 SIGMA_Y: ScalarLike = 0.2
 
@@ -63,7 +59,7 @@ def get_expected_data(parameters: Parameters) -> Data:
         t0=0,
         t1=t1,
         solver=solver,
-        dt0=0.001,
+        dt0=0.01,
         y0=Y0,
         saveat=SaveAt(ts=TIMEPOINTS),
         args=parameters,
@@ -104,5 +100,8 @@ if __name__ == "__main__":
         Y_ps=0.8,
     )
     example_simulated_data = get_expected_data(example_params)
-    plt.plot(example_simulated_data.y)
+    plt.plot(TIMEPOINTS, example_simulated_data.y, label=["Biomass", "Substrate", "Product"])
+    plt.xlabel("Time (h)")
+    plt.ylabel("Amount (g)")
+    plt.legend()
     plt.show()
