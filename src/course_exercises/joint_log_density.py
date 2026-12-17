@@ -1,3 +1,4 @@
+from functools import partial
 from dataclasses import dataclass
 
 import equinox as eqx
@@ -8,10 +9,18 @@ from jaxtyping import Array, Float, ScalarLike
 from jax.scipy.stats import norm
 
 Y0: Float[Array, "3"] = jnp.array([0.01, 0.5, 0.0])
-#TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.array([0.01, 0.05, 0.5, 0.8, 1.5])
+# TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.array([0.01, 0.05, 0.5, 0.8, 1.5])
 TIMEPOINTS: Float[Array, "n_timepoint"] = jnp.linspace(0.01, 8.0, 10)
 VOLUME: ScalarLike = 2.0
 SIGMA_Y: ScalarLike = 0.2
+
+
+class UnconstrainedParameters(eqx.Module):
+    log_mu_max: ScalarLike
+    log_ks: ScalarLike
+    log_production_rate: ScalarLike
+    log_Y_xs: ScalarLike
+    log_Y_ps: ScalarLike
 
 
 class Parameters(eqx.Module):
@@ -20,6 +29,16 @@ class Parameters(eqx.Module):
     production_rate: ScalarLike
     Y_xs: ScalarLike
     Y_ps: ScalarLike
+
+
+def constrain_parameters(ups: UnconstrainedParameters) -> Parameters:
+    return Parameters(
+        mu_max=jnp.exp(ups.log_mu_max),
+        ks=jnp.exp(ups.log_ks),
+        production_rate=jnp.exp(ups.log_production_rate),
+        Y_xs=jnp.exp(ups.log_Y_xs),
+        Y_ps=jnp.exp(ups.log_Y_ps),
+    )
 
 
 @dataclass
@@ -67,24 +86,29 @@ def get_expected_data(parameters: Parameters) -> Data:
     return Data(y=solution.ys)
 
 
-def get_log_prior(parameters: Parameters) -> ScalarLike:
-    lprior_mu_max = norm.logpdf(jnp.log(parameters.mu_max),loc=jnp.log(1.5), scale=0.1)- jnp.log(parameters.mu_max) 
-    lprior_ks = norm.logpdf(jnp.log(parameters.ks),loc=jnp.log(0.25), scale=0.5) - jnp.log(parameters.ks) 
-    lprior_production_rate = norm.logpdf(jnp.log(parameters.production_rate),loc=jnp.log(0.3), scale=1) - jnp.log(parameters.production_rate) 
-    lprior_Y_xs = norm.logpdf(jnp.log(parameters.Y_xs),loc=jnp.log(0.5), scale=0.5) - jnp.log(parameters.Y_xs) 
-    lprior_Y_ps = norm.logpdf(jnp.log(parameters.Y_ps),loc=jnp.log(0.8), scale=0.2) - jnp.log(parameters.Y_ps) 
-    lprior = lprior_mu_max+lprior_ks+lprior_production_rate+lprior_Y_xs+lprior_Y_ps
+def get_log_prior(ups: UnconstrainedParameters) -> ScalarLike:
+    lprior_mu_max = norm.logpdf(ups.log_mu_max, loc=1.5, scale=0.1)
+    lprior_ks = norm.logpdf(ups.log_ks, loc=0.25, scale=0.5)
+    lprior_production_rate = norm.logpdf(ups.log_production_rate, loc=0.3, scale=1)
+    lprior_Y_xs = norm.logpdf(ups.log_Y_xs, loc=0.5, scale=0.5)
+    lprior_Y_ps = norm.logpdf(ups.log_Y_ps, loc=0.8, scale=0.2)
+    lprior = (
+        lprior_mu_max + lprior_ks + lprior_production_rate + lprior_Y_xs + lprior_Y_ps
+    )
     return lprior
 
 
 def get_log_likelihood(observed_data: Data, expected_data: Data) -> ScalarLike:
-    log_lik = norm.logpdf(jnp.log(observed_data.y), loc=jnp.log(expected_data.y), scale=SIGMA_Y)
+    log_lik = norm.logpdf(
+        jnp.log(observed_data.y), loc=jnp.log(expected_data.y), scale=SIGMA_Y
+    )
     return log_lik.sum()
 
 
-def joint_log_density(parameters: Parameters, observed_data: Data) -> ScalarLike:
+def joint_log_density(ups: UnconstrainedParameters, observed_data: Data) -> ScalarLike:
+    log_prior = get_log_prior(ups)
+    parameters = constrain_parameters(ups)
     expected_data = get_expected_data(parameters)
-    log_prior = get_log_prior(parameters)
     log_likelihood = get_log_likelihood(observed_data, expected_data)
     return log_prior + log_likelihood
 
@@ -100,7 +124,15 @@ if __name__ == "__main__":
         Y_ps=0.8,
     )
     example_simulated_data = get_expected_data(example_params)
-    plt.plot(TIMEPOINTS, example_simulated_data.y, label=["Biomass", "Substrate", "Product"])
+
+    log_posterior = partial(
+        joint_log_density,
+        observed_data=example_simulated_data,
+    )
+
+    plt.plot(
+        TIMEPOINTS, example_simulated_data.y, label=["Biomass", "Substrate", "Product"]
+    )
     plt.xlabel("Time (h)")
     plt.ylabel("Amount (g)")
     plt.legend()
