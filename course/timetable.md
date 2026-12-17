@@ -46,13 +46,14 @@ Time | Activity
 
 Theme: Statistical Models
 
-Takehome messages:
-- the prior's main job is to rule out things you know are impossible
-- first go to the correct universe
-- have you considered log-transforming it?
-
-Exercise 1: model optical density measurements
-Exercise 2: fermentation model (easy mode)
+Time | Activity
+---- | --------
+9:00 - 9:30 | Recap and plan for today
+9:30 - 10:30 | What is a Bayesian statistical model?
+10:30 - 11:30 | exercise: model optical density measurements
+11:30 - 12:30 | Lunch
+12:30 - 13:30 | Exercise: fermentation model (easy mode)
+13:30 - 14:30 | Fit some more models
 
 ### Thursday January 7
 
