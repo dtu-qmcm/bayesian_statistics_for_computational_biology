@@ -26,6 +26,7 @@ def exponentiate_parameters(log_parameters: LogParameters) -> Parameters:
     """TODO
 
     :param log_parameters:
+    :returns:
     """
     return Parameters(
         mu_max=jnp.exp(log_parameters.log_mu_max),
@@ -43,6 +44,7 @@ def get_monod_rates(
 
     :param substrate_concentration:
     :param parameters:
+    :returns:
     """
     growth = (parameters.mu_max * substrate_concentration) / (
         parameters.ks + substrate_concentration
@@ -62,6 +64,7 @@ def get_monod_derivatives(
     :param t:
     :param y:
     :param args:
+    :returns:
     """
     parameters, volume = args
     biomass, substrate, _ = y
@@ -83,6 +86,7 @@ def get_expected_data(
     :param y0:
     :param timepoints:
     :param volume:
+    :returns:
     """
     solution = diffeqsolve(
         terms=ODETerm(get_monod_derivatives),

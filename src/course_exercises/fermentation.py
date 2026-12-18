@@ -26,9 +26,14 @@ PRIOR_SCALE = LogParameters(
 
 
 def get_log_prior(log_parameters: LogParameters) -> Float[Array, ""]:
-    """TODO
+    """Get the log prior density of the log-scale kinetic parameters.
 
-    :param log_parameters:
+    Each parameter has a normal prior with location from PRIOR_LOC and scale
+    from PRIOR_SCALE. Hint: jax.tree.map can apply a function to matching
+    fields of several LogParameters.
+
+    :param log_parameters: Natural logarithm of each kinetic parameter.
+    :returns: The total log prior density.
     """
     raise NotImplementedError
 
@@ -41,6 +46,7 @@ def get_log_likelihood(
 
     :param observed:
     :param expected:
+    :returns:
     """
     raise NotImplementedError
 
@@ -53,5 +59,6 @@ def get_joint_log_density(
 
     :param log_parameters:
     :param observed:
+    :returns:
     """
     raise NotImplementedError
