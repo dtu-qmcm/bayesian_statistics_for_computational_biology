@@ -89,9 +89,7 @@ def get_chain_diagnostics(idata: az.InferenceData) -> dict[str, np.ndarray]:
     """
     stats = idata.sample_stats
     min_ess = [
-        float(
-            az.ess(idata.posterior.isel(chain=[c])).to_array().min().item(),
-        )
+        float(az.ess(idata.posterior.isel(chain=[c])).to_array().min().item())
         for c in range(idata.posterior.sizes["chain"])
     ]
     return {
@@ -210,9 +208,7 @@ def main() -> None:
     simulation_key, sampling_key = jax.random.split(jax.random.key(SEED))
     observed = simulate_measurements(simulation_key, TRUE_LOG_PARAMETERS)
     np.savetxt(OUTPUT_DIR / "measurements.csv", observed, delimiter=",")
-    logger.info(
-        f"Simulated measurements with shape {observed.shape}",
-    )
+    logger.info(f"Simulated measurements with shape {observed.shape}")
     log_posterior = partial(
         fermentation.get_joint_log_density,
         observed_measurements=observed,
