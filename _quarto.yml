@@ -13,6 +13,7 @@ project:
   output-dir: "docs"
   render:
     - course/index.md
+    - course/timetable.md
     - course/assessment.md
     - course/probability.md
     - course/statistics.md
@@ -48,6 +49,7 @@ website:
       - section: "Admin"
         contents:
         - course/index.md
+        - course/timetable.md
         - course/assessment.md
       - section: "Theory"
         contents:
