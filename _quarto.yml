@@ -17,6 +17,10 @@ project:
     - course/assessment.md
     - course/probability.md
     - course/statistics.md
+    - course/mcmc.md
+    - course/diagnostics.md
+    - course/evaluation.md
+    - course/software.md
     - course/exercises/code-exercises.md
     - course/exercises/probability-code.md
     - course/exercises/calibrate-the-od-meter.md
@@ -58,6 +62,10 @@ website:
         contents:
         - course/probability.md
         - course/statistics.md
+        - course/mcmc.md
+        - course/diagnostics.md
+        - course/evaluation.md
+        - course/software.md
       - section: "Code exercises"
         contents:
         - course/exercises/code-exercises.md
