@@ -13,10 +13,16 @@ each one, run `uv run pytest` to check it. When all the tests pass, run
 simulated measurements.
 """
 
+import jax
 from jax import numpy as jnp
+from jax.scipy.stats import norm
 from jaxtyping import Array, Float, ScalarLike
 
-from course_exercises.monod import LogParameters
+from course_exercises.monod import (
+    LogParameters,
+    exponentiate_parameters,
+    get_expected_data,
+)
 
 Y0: Float[Array, " 3"] = jnp.array([0.01, 0.5, 0.0])
 TIMEPOINTS: Float[Array, " n_timepoint"] = jnp.linspace(0.01, 8.0, 10)
@@ -50,7 +56,13 @@ def get_log_prior(log_parameters: LogParameters) -> Float[Array, ""]:
     :param log_parameters: Natural logarithm of each kinetic parameter.
     :returns: The total log prior density.
     """
-    raise NotImplementedError
+    log_densities = jax.tree.map(
+        norm.logpdf,
+        log_parameters,
+        PRIOR_LOC,
+        PRIOR_SCALE,
+    )
+    return sum(jax.tree.leaves(log_densities))
 
 
 def get_log_likelihood(
@@ -70,7 +82,11 @@ def get_log_likelihood(
         (n_timepoint, 3).
     :returns: The total log likelihood, as a single number.
     """
-    raise NotImplementedError
+    return norm.logpdf(
+        jnp.log(observed_measurements),
+        jnp.log(expected_measurements),
+        SIGMA_Y,
+    ).sum()
 
 
 def get_joint_log_density(
@@ -91,4 +107,14 @@ def get_joint_log_density(
         (n_timepoint, 3).
     :returns: The joint log density, as a single number.
     """
-    raise NotImplementedError
+    parameters = exponentiate_parameters(log_parameters)
+    expected_measurements = get_expected_data(
+        parameters,
+        Y0,
+        TIMEPOINTS,
+        VOLUME,
+    )
+    return get_log_prior(log_parameters) + get_log_likelihood(
+        observed_measurements,
+        expected_measurements,
+    )
