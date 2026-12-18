@@ -16,6 +16,7 @@ dependencies = [
     "jaxtyping>=0.3.11",
     "jupyter>=1.0.0",
     "matplotlib>=3.8",
+    "numpyro>=0.22.0",
     "optimistix>=0.1.0",
     "polars>=1.31.0",
     "pyarrow>=20.0.0",

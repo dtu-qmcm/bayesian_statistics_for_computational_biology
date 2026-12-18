@@ -21,6 +21,7 @@ project:
     - course/exercises/probability-code.md
     - course/exercises/calibrate-the-od-meter.md
     - course/exercises/fermentation-easy.md
+    - course/exercises/same-model-different-software.md
     - course/exercises/tarot.md
     - course/exercises/intro_tarot.md
     - course/exercises/role-play.md
@@ -67,6 +68,8 @@ website:
           href: course/exercises/calibrate-the-od-meter.md
         - text: "Fermentation model (easy mode)"
           href: course/exercises/fermentation-easy.md
+        - text: "Fit the same model with different software"
+          href: course/exercises/same-model-different-software.md
       - section: "Tarot reading"
         contents:
         - course/exercises/tarot.md
