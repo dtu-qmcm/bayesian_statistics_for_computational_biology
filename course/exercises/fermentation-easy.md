@@ -17,17 +17,7 @@ The module `src/course_exercises/fermentation.py` sets $\sigma_y$ in the constan
 
 ## Getting started
 
-The module `src/course_exercises/fermentation.py` contains three unfinished functions, and `tests/test_fermentation.py` contains tests that check them. If you haven't already, install the course's dependencies:
-
-```sh
-uv sync
-```
-
-Then run the tests like this:
-
-```sh
-uv run pytest
-```
+The module `src/course_exercises/fermentation.py` contains three unfinished functions, and `tests/test_fermentation.py` contains tests that check them. See [how to do the code exercises](code-exercises.md) for how to set up and run the tests.
 
 ## Tasks
 

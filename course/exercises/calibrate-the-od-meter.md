@@ -17,14 +17,7 @@ $$
 
 ## Getting started
 
-The module `src/course_exercises/od_calibration.py` contains four unfinished functions, and `tests/test_od_calibration.py` contains tests that check them. Run the tests like this:
-
-```sh
-uv sync
-uv run pytest
-```
-
-At first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function's `raise NotImplementedError` line with your own code, pytest starts running that function's tests and reports whether they pass or fail.
+The module `src/course_exercises/od_calibration.py` contains four unfinished functions, and `tests/test_od_calibration.py` contains tests that check them. See [how to do the code exercises](code-exercises.md) for how to set up and run the tests.
 
 ## Tasks
 

@@ -466,7 +466,7 @@
     "href": "course/exercises/calibrate-the-od-meter.html",
     "title": "Exercise: calibrate an optical density meter",
     "section": "",
-    "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]\n\n\n\nThe module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. Run the tests like this:\nuv sync\nuv run pytest\nAt first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function’s raise NotImplementedError line with your own code, pytest starts running that function’s tests and reports whether they pass or fail.\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
+    "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]\n\n\n\nThe module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
     "crumbs": [
       "Exercises",
       "Exercise: calibrate an optical density meter"
@@ -975,7 +975,7 @@
     "href": "course/exercises/calibrate-the-od-meter.html#getting-started",
     "title": "Exercise: calibrate an optical density meter",
     "section": "",
-    "text": "The module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. Run the tests like this:\nuv sync\nuv run pytest\nAt first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function’s raise NotImplementedError line with your own code, pytest starts running that function’s tests and reports whether they pass or fail.",
+    "text": "The module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.",
     "crumbs": [
       "Exercises",
       "Exercise: calibrate an optical density meter"
@@ -997,7 +997,7 @@
     "href": "course/exercises/fermentation-easy.html",
     "title": "Exercise: fermentation model (easy mode)",
     "section": "",
-    "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.\n\n\n\nThe module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. If you haven’t already, install the course’s dependencies:\nuv sync\nThen run the tests like this:\nuv run pytest\n\n\n\n\nFill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
+    "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.\n\n\n\nThe module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.\n\n\n\n\nFill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
     "crumbs": [
       "Exercises",
       "Exercise: fermentation model (easy mode)"
@@ -1019,7 +1019,7 @@
     "href": "course/exercises/fermentation-easy.html#getting-started",
     "title": "Exercise: fermentation model (easy mode)",
     "section": "",
-    "text": "The module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. If you haven’t already, install the course’s dependencies:\nuv sync\nThen run the tests like this:\nuv run pytest",
+    "text": "The module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.",
     "crumbs": [
       "Exercises",
       "Exercise: fermentation model (easy mode)"
@@ -1122,6 +1122,50 @@
     "crumbs": [
       "Exercises",
       "Role play 1: should Danlak fund a Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/code-exercises.html",
+    "href": "course/exercises/code-exercises.html",
+    "title": "How to do the code exercises",
+    "section": "",
+    "text": "In the code exercises you fill in unfinished Python functions, and automatic tests tell you whether your code works. This page explains how to set up your computer and how the exercises work.\n\n\nYou need four things:\n\nA terminal for running commands. macOS and Linux come with one; on Windows, use PowerShell.\nA code editor, such as VS Code.\ngit, for downloading the course material and getting updates.\nuv, which installs Python and the Python packages that the course uses.\n\nThen download the course material and install its dependencies:\ngit clone https://github.com/dtu-qmcm/bayesian_statistics_for_computational_biology.git\ncd bayesian_statistics_for_computational_biology\nuv sync\nTo check that everything works, run the tests:\nuv run pytest\npytest should report some skipped tests and no errors.\n\n\n\nEach exercise has a module in src/course_exercises with some unfinished functions, and a test file in tests. An unfinished function has a docstring that says what it should do, and a body that raises NotImplementedError.\nWhile a function is unfinished, pytest skips its tests and says which function each skipped test is waiting for. When you replace the raise NotImplementedError line with your own code, pytest runs that function’s tests and reports whether they pass or fail.\nA typical way to work:\n\nRead the exercise page and the module’s docstring.\nFill in one function.\nRun uv run pytest and read the output.\nIf a test fails, read its code in the tests folder to see what it checks, fix your function and run the tests again.\n\n\n\n\nThe branch solutions contains worked solutions to every exercise. You can read them on GitHub, but try the exercise yourself first.",
+    "crumbs": [
+      "Exercises",
+      "How to do the code exercises"
+    ]
+  },
+  {
+    "objectID": "course/exercises/code-exercises.html#set-up-your-computer",
+    "href": "course/exercises/code-exercises.html#set-up-your-computer",
+    "title": "How to do the code exercises",
+    "section": "",
+    "text": "You need four things:\n\nA terminal for running commands. macOS and Linux come with one; on Windows, use PowerShell.\nA code editor, such as VS Code.\ngit, for downloading the course material and getting updates.\nuv, which installs Python and the Python packages that the course uses.\n\nThen download the course material and install its dependencies:\ngit clone https://github.com/dtu-qmcm/bayesian_statistics_for_computational_biology.git\ncd bayesian_statistics_for_computational_biology\nuv sync\nTo check that everything works, run the tests:\nuv run pytest\npytest should report some skipped tests and no errors.",
+    "crumbs": [
+      "Exercises",
+      "How to do the code exercises"
+    ]
+  },
+  {
+    "objectID": "course/exercises/code-exercises.html#how-the-exercises-work",
+    "href": "course/exercises/code-exercises.html#how-the-exercises-work",
+    "title": "How to do the code exercises",
+    "section": "",
+    "text": "Each exercise has a module in src/course_exercises with some unfinished functions, and a test file in tests. An unfinished function has a docstring that says what it should do, and a body that raises NotImplementedError.\nWhile a function is unfinished, pytest skips its tests and says which function each skipped test is waiting for. When you replace the raise NotImplementedError line with your own code, pytest runs that function’s tests and reports whether they pass or fail.\nA typical way to work:\n\nRead the exercise page and the module’s docstring.\nFill in one function.\nRun uv run pytest and read the output.\nIf a test fails, read its code in the tests folder to see what it checks, fix your function and run the tests again.",
+    "crumbs": [
+      "Exercises",
+      "How to do the code exercises"
+    ]
+  },
+  {
+    "objectID": "course/exercises/code-exercises.html#solutions",
+    "href": "course/exercises/code-exercises.html#solutions",
+    "title": "How to do the code exercises",
+    "section": "",
+    "text": "The branch solutions contains worked solutions to every exercise. You can read them on GitHub, but try the exercise yourself first.",
+    "crumbs": [
+      "Exercises",
+      "How to do the code exercises"
     ]
   }
 ]

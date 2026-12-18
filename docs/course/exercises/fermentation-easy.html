@@ -4921,7 +4921,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course/exercises/probability-as-noise.html">Exercises</a></li><li class="breadcrumb-item"><a href="../../course/exercises/fermentation-easy.html">Exercise: fermentation model (easy mode)</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course/exercises/code-exercises.html">Exercises</a></li><li class="breadcrumb-item"><a href="../../course/exercises/fermentation-easy.html">Exercise: fermentation model (easy mode)</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -5002,6 +5002,12 @@ window.Quarto = {
           </a> 
       </div>
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../course/exercises/code-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to do the code exercises</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../course/exercises/probability-as-noise.html" class="sidebar-item-text sidebar-link">
@@ -5171,7 +5177,7 @@ window.Quarto = {
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="fermentation-easy.ipynb" download="fermentation-easy.ipynb"><i class="bi bi-journal-code"></i>Jupyter</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course/exercises/probability-as-noise.html">Exercises</a></li><li class="breadcrumb-item"><a href="../../course/exercises/fermentation-easy.html">Exercise: fermentation model (easy mode)</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../course/exercises/code-exercises.html">Exercises</a></li><li class="breadcrumb-item"><a href="../../course/exercises/fermentation-easy.html">Exercise: fermentation model (easy mode)</a></li></ol></nav></header>
 
 
 
@@ -5192,17 +5198,14 @@ window.Quarto = {
 </section>
 <section id="getting-started" class="level2">
 <h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>The module <code>src/course_exercises/fermentation.py</code> contains three unfinished functions, and <code>tests/test_fermentation.py</code> contains tests that check them. If you haven’t already, install the course’s dependencies:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Then run the tests like this:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The module <code>src/course_exercises/fermentation.py</code> contains three unfinished functions, and <code>tests/test_fermentation.py</code> contains tests that check them. See <a href="../../course/exercises/code-exercises.html">how to do the code exercises</a> for how to set up and run the tests.</p>
 </section>
 <section id="tasks" class="level2">
 <h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
 <ol type="1">
 <li><p>Fill in <code>get_log_prior</code>, <code>get_log_likelihood</code> and <code>get_joint_log_density</code>, running the tests after each one. Each function’s docstring describes what it should return.</p></li>
 <li><p>When all the tests pass, fit the model to some simulated measurements:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/fit_fermentation.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/fit_fermentation.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 <li><p>Look at the plot <code>results/fermentation/timecourses.png</code>. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.</p></li>
 </ol>
 
