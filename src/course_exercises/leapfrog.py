@@ -50,8 +50,8 @@ def take_leapfrog_step(
     """
     get_gradient = jax.grad(log_density_fn)
     momentum = momentum + 0.5 * step_size * get_gradient(position)
-    position = position + 0.5 * step_size * momentum
-    momentum = momentum - 0.5 * step_size * get_gradient(position)
+    position = position + step_size * momentum
+    momentum = momentum + 0.5 * step_size * get_gradient(position)
     return position, momentum
 
 
@@ -71,7 +71,7 @@ def get_hamiltonian(
         log density of the target distribution.
     :returns: The total energy, as a single number.
     """
-    raise NotImplementedError
+    return -log_density_fn(position) + 0.5 * jnp.sum(momentum**2)
 
 
 def take_hmc_step(
@@ -101,4 +101,18 @@ def take_hmc_step(
     :param n_steps: Number of leapfrog steps.
     :returns: The position after the step.
     """
-    raise NotImplementedError
+    momentum_key, accept_key = jax.random.split(key)
+    momentum = jax.random.normal(momentum_key, position.shape)
+    h_start = get_hamiltonian(position, momentum, log_density_fn)
+    new_position, new_momentum = position, momentum
+    for _ in range(n_steps):
+        new_position, new_momentum = take_leapfrog_step(
+            new_position,
+            new_momentum,
+            log_density_fn,
+            step_size,
+        )
+    h_end = get_hamiltonian(new_position, new_momentum, log_density_fn)
+    accept_prob = jnp.minimum(1.0, jnp.exp(h_start - h_end))
+    accept = jax.random.uniform(accept_key) < accept_prob
+    return jnp.where(accept, new_position, position)
