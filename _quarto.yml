@@ -22,6 +22,8 @@ project:
     - course/exercises/fermentation-easy.md
     - course/exercises/tarot.md
     - course/exercises/intro_tarot.md
+    - course/exercises/role-play.md
+    - course/exercises/danlak-intro.md
     - course/motivating-example.ipynb
     - course/old/2025/index.md
     - course/old/2025/theory-1-introduction.md
@@ -62,6 +64,8 @@ website:
         - course/exercises/fermentation-easy.md
         - course/exercises/tarot.md
         - course/exercises/intro_tarot.md
+        - course/exercises/role-play.md
+        - course/exercises/danlak-intro.md
       - section: "2025 course"
         contents:
         - text: "Introduction (2025)"
