@@ -19,6 +19,7 @@ project:
     - course/statistics.md
     - course/exercises/code-exercises.md
     - course/exercises/probability-as-noise.md
+    - course/exercises/probability-code.md
     - course/exercises/calibrate-the-od-meter.md
     - course/exercises/fermentation-easy.md
     - course/exercises/tarot.md
@@ -62,6 +63,7 @@ website:
         contents:
         - course/exercises/code-exercises.md
         - course/exercises/probability-as-noise.md
+        - course/exercises/probability-code.md
         - course/exercises/calibrate-the-od-meter.md
         - course/exercises/fermentation-easy.md
         - course/exercises/tarot.md

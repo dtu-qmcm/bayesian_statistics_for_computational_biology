@@ -1266,5 +1266,49 @@
       "Topic guides",
       "Probability"
     ]
+  },
+  {
+    "objectID": "course/exercises/probability-code.html",
+    "href": "course/exercises/probability-code.html",
+    "title": "Exercise: probability with Danlak’s batch records",
+    "section": "",
+    "text": "Danlak, the company from the role play, has records of which bioreactor ran each batch and whether the batch failed. The module src/course_exercises/probability.py turns these records into a joint probability distribution, JOINT:\n\n\n\nReactor\nFail\nSuccess\n\n\n\n\nAgnes\n0.02\n0.38\n\n\nHugo\n0.03\n0.27\n\n\nOld Reliable\n0.12\n0.18\n\n\n\n\n\n\nThe module src/course_exercises/probability.py contains six unfinished functions, and tests/test_probability.py contains tests that check them. See how to do the code exercises for how to set up and run the tests. The probability topic guide links to explanations of the concepts that the functions use.\n\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return.\nAgnes, Hugo and Old Reliable run 40%, 30% and 30% of Danlak’s batches. What share of the failed batches does each reactor run? Would you blame Old Reliable for Danlak’s failures?",
+    "crumbs": [
+      "Exercises",
+      "Exercise: probability with Danlak's batch records"
+    ]
+  },
+  {
+    "objectID": "course/exercises/probability-code.html#the-data",
+    "href": "course/exercises/probability-code.html#the-data",
+    "title": "Exercise: probability with Danlak’s batch records",
+    "section": "",
+    "text": "Danlak, the company from the role play, has records of which bioreactor ran each batch and whether the batch failed. The module src/course_exercises/probability.py turns these records into a joint probability distribution, JOINT:\n\n\n\nReactor\nFail\nSuccess\n\n\n\n\nAgnes\n0.02\n0.38\n\n\nHugo\n0.03\n0.27\n\n\nOld Reliable\n0.12\n0.18",
+    "crumbs": [
+      "Exercises",
+      "Exercise: probability with Danlak's batch records"
+    ]
+  },
+  {
+    "objectID": "course/exercises/probability-code.html#getting-started",
+    "href": "course/exercises/probability-code.html#getting-started",
+    "title": "Exercise: probability with Danlak’s batch records",
+    "section": "",
+    "text": "The module src/course_exercises/probability.py contains six unfinished functions, and tests/test_probability.py contains tests that check them. See how to do the code exercises for how to set up and run the tests. The probability topic guide links to explanations of the concepts that the functions use.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: probability with Danlak's batch records"
+    ]
+  },
+  {
+    "objectID": "course/exercises/probability-code.html#tasks",
+    "href": "course/exercises/probability-code.html#tasks",
+    "title": "Exercise: probability with Danlak’s batch records",
+    "section": "",
+    "text": "Fill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return.\nAgnes, Hugo and Old Reliable run 40%, 30% and 30% of Danlak’s batches. What share of the failed batches does each reactor run? Would you blame Old Reliable for Danlak’s failures?",
+    "crumbs": [
+      "Exercises",
+      "Exercise: probability with Danlak's batch records"
+    ]
   }
 ]
