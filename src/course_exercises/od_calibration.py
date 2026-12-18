@@ -95,5 +95,9 @@ def get_log_posterior(
     :returns: The sum of the log prior density and the log likelihood.
     """
     return get_log_prior(intercept, slope, sigma) + get_log_likelihood(
-        od, concentration, intercept, slope, sigma
+        od,
+        concentration,
+        intercept,
+        slope,
+        sigma,
     )
