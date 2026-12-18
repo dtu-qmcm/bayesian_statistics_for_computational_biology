@@ -80,13 +80,17 @@ def get_expected_data(
     timepoints: Float[Array, " n_timepoint"],
     volume: ScalarLike,
 ) -> Float[Array, "n_timepoint 3"]:
-    """TODO
+    """Simulate biomass, substrate and product amounts in a batch fermentation.
 
-    :param parameters:
-    :param y0:
-    :param timepoints:
-    :param volume:
-    :returns:
+    If the solver fails, the returned array contains non-finite values instead
+    of raising an error.
+
+    :param parameters: Parameters object with the kinetic parameters on their
+        natural scale.
+    :param y0: Array of initial amounts (g) with shape (3,).
+    :param timepoints: Array of times (h) with shape (n_timepoint,).
+    :param volume: Fermenter volume (L).
+    :returns: Array of amounts at each timepoint with shape (n_timepoint, 3).
     """
     solution = diffeqsolve(
         terms=ODETerm(get_monod_derivatives),
