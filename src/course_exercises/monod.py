@@ -1,4 +1,7 @@
-"""TODO"""
+"""Functions for simulating batch fermentations with Monod kinetics.
+
+Arrays of amounts list biomass, substrate and product in that order.
+"""
 
 import equinox as eqx
 from diffrax import ODETerm, PIDController, SaveAt, Tsit5, diffeqsolve
