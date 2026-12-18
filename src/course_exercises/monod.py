@@ -59,12 +59,15 @@ def get_monod_derivatives(
     y: Float[Array, " 3"],
     args: tuple[Parameters, ScalarLike],
 ) -> Float[Array, " 3"]:
-    """TODO
+    """Get the rates of change of biomass, substrate and product amounts.
 
-    :param t:
-    :param y:
-    :param args:
-    :returns:
+    The signature follows diffrax's convention for the function in an
+    ODETerm, i.e. (t, y, args).
+
+    :param t: Time (h), unused because the kinetics don't depend on time.
+    :param y: Array of current amounts (g) with shape (3,).
+    :param args: Tuple of a Parameters object and the fermenter volume (L).
+    :returns: Array of rates of change (g/h) with shape (3,).
     """
     parameters, volume = args
     biomass, substrate, _ = y
