@@ -1035,5 +1035,93 @@
       "Exercises",
       "Exercise: fermentation model (easy mode)"
     ]
+  },
+  {
+    "objectID": "course/exercises/role-play.html",
+    "href": "course/exercises/role-play.html",
+    "title": "Role play: should we fund the Bayesian statistics project?",
+    "section": "",
+    "text": "Three times during the course you will sit on the management committee of Danlak, a fictional fermentation start-up, and decide whether to spend money on Bayesian statistics. This page explains how the sessions work. Each session has its own page with the scenario and the role cards.\nDanlak and everyone who works there are fictional. Any resemblance to real companies or people is a coincidence.\n\n\nEveryone in the room, teachers included, takes one role. A student plays the chair. Read only your own role card, and stay in role until the debrief. Feel free to exaggerate.\n\n\n\n\n\n\n\n\n\n\n\n\nPhase\n90 minutes\n60 minutes\nWhat happens\n\n\n\n\nPrepare\n10\n5\nRead your role card and plan what you want from the meeting.\n\n\nPitch\n5\n5\nThe project lead proposes the project.\n\n\nCommittee meeting\n35\n25\nThe chair runs the discussion. Question the proposal from your role’s point of view.\n\n\nDecision\n10\n5\nThe committee decides to fund the project, refuse it or fund it with conditions, and agrees one sentence of reasons.\n\n\nDebrief\n30\n20\nOut of role, discuss the questions below.\n\n\n\n\n\n\n\nWhich arguments persuaded you, and why?\nWhich objections to Bayesian statistics were fair?\nWhat would make the proposal better?",
+    "crumbs": [
+      "Exercises",
+      "Role play: should we fund the Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/role-play.html#roles",
+    "href": "course/exercises/role-play.html#roles",
+    "title": "Role play: should we fund the Bayesian statistics project?",
+    "section": "",
+    "text": "Everyone in the room, teachers included, takes one role. A student plays the chair. Read only your own role card, and stay in role until the debrief. Feel free to exaggerate.",
+    "crumbs": [
+      "Exercises",
+      "Role play: should we fund the Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/role-play.html#how-a-session-works",
+    "href": "course/exercises/role-play.html#how-a-session-works",
+    "title": "Role play: should we fund the Bayesian statistics project?",
+    "section": "",
+    "text": "Phase\n90 minutes\n60 minutes\nWhat happens\n\n\n\n\nPrepare\n10\n5\nRead your role card and plan what you want from the meeting.\n\n\nPitch\n5\n5\nThe project lead proposes the project.\n\n\nCommittee meeting\n35\n25\nThe chair runs the discussion. Question the proposal from your role’s point of view.\n\n\nDecision\n10\n5\nThe committee decides to fund the project, refuse it or fund it with conditions, and agrees one sentence of reasons.\n\n\nDebrief\n30\n20\nOut of role, discuss the questions below.",
+    "crumbs": [
+      "Exercises",
+      "Role play: should we fund the Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/role-play.html#debrief-questions",
+    "href": "course/exercises/role-play.html#debrief-questions",
+    "title": "Role play: should we fund the Bayesian statistics project?",
+    "section": "",
+    "text": "Which arguments persuaded you, and why?\nWhich objections to Bayesian statistics were fair?\nWhat would make the proposal better?",
+    "crumbs": [
+      "Exercises",
+      "Role play: should we fund the Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/danlak-intro.html",
+    "href": "course/exercises/danlak-intro.html",
+    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "section": "",
+    "text": "See the role play guide for how the session works.\n\n\nDanlak, a start-up in Lyngby with 12 employees, makes salmiak flavour by precision fermentation. Its engineered yeast strain, which the lab calls Bob, ferments sugar into the flavour compound, along with biomass and a bitter by-product that the marketing team calls “character”. The company was founded after the CEO’s pitch “Liquorice, but make it biotech” went viral.\nDanlak has three bioreactors called Agnes, Hugo and Old Reliable. Old Reliable leaks.\nTwo years of optical density and product measurements from about 40 batches live in a spreadsheet called FINAL_v7_USE_THIS_ONE.xlsx. Nobody has calibrated the optical density meter used for half of them.\n\n\n\nDanlak has signed a contract to supply a Swedish chain of petrol stations, so it needs to scale up. Yields vary from batch to batch, and nobody can say whether the variation comes from Bob, the substrate supplier or Old Reliable.\nThe project lead proposes a six-month Bayesian statistics project: a postdoc, costing about DKK 600,000, would model the fermentations, find out where the variation comes from and predict yields at a larger scale. The same money could instead buy a fourth bioreactor, pay for an influencer campaign, or fix Old Reliable.\n\n\n\nClick on your role to open its card.\n\n\n\n\n\n\nProject lead\n\n\n\n\n\nA recent PhD who is very keen on Bayesian statistics.\n\nYou want: the committee to fund the project.\nYou worry: that nobody will understand what a posterior distribution is.\n\n\n\n\n\n\n\n\n\n\nChair (CEO)\n\n\n\n\n\n\nYou want: a decision before the board meets at lunch.\nYou worry: that the board will ask what the money bought.\n\n\n\n\n\n\n\n\n\n\nAccountant\n\n\n\n\n\n\nYou want: to spend as little as possible, as late as possible.\nYou worry: about the word “postdoc”.\n\n\n\n\n\n\n\n\n\n\nMarketing officer\n\n\n\n\n\n\nYou want: a number for the packaging, such as “37% more flavour”.\nYou worry: that statistics will produce a range instead of a number.\n\n\n\n\n\n\n\n\n\n\nLab scientist\n\n\n\n\n\n\nYou want: to know why some batches fail.\nYou worry: that a model will blame your experiments.\nSecret: your cousin serviced Old Reliable last year.\n\n\n\n\n\n\n\n\n\n\nSoftware engineer\n\n\n\n\n\n\nYou want: code that someone other than its author can run.\nYou worry: that you will end up maintaining the model after the postdoc leaves.\n\n\n\n\n\n\n\n\n\n\nQuality assurance\n\n\n\n\n\n\nYou want: methods that an auditor from the food authority can follow.\nYou worry: that “the computer sampled it” will not satisfy an auditor.\n\n\n\n\n\n\n\n\n\n\nInvestor (optional)\n\n\n\n\n\n\nYou want: to know how it scales.\nYou worry: that you are missing out on whatever you read about on the plane.",
+    "crumbs": [
+      "Exercises",
+      "Role play 1: should Danlak fund a Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/danlak-intro.html#danlak",
+    "href": "course/exercises/danlak-intro.html#danlak",
+    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "section": "",
+    "text": "Danlak, a start-up in Lyngby with 12 employees, makes salmiak flavour by precision fermentation. Its engineered yeast strain, which the lab calls Bob, ferments sugar into the flavour compound, along with biomass and a bitter by-product that the marketing team calls “character”. The company was founded after the CEO’s pitch “Liquorice, but make it biotech” went viral.\nDanlak has three bioreactors called Agnes, Hugo and Old Reliable. Old Reliable leaks.\nTwo years of optical density and product measurements from about 40 batches live in a spreadsheet called FINAL_v7_USE_THIS_ONE.xlsx. Nobody has calibrated the optical density meter used for half of them.",
+    "crumbs": [
+      "Exercises",
+      "Role play 1: should Danlak fund a Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/danlak-intro.html#the-decision",
+    "href": "course/exercises/danlak-intro.html#the-decision",
+    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "section": "",
+    "text": "Danlak has signed a contract to supply a Swedish chain of petrol stations, so it needs to scale up. Yields vary from batch to batch, and nobody can say whether the variation comes from Bob, the substrate supplier or Old Reliable.\nThe project lead proposes a six-month Bayesian statistics project: a postdoc, costing about DKK 600,000, would model the fermentations, find out where the variation comes from and predict yields at a larger scale. The same money could instead buy a fourth bioreactor, pay for an influencer campaign, or fix Old Reliable.",
+    "crumbs": [
+      "Exercises",
+      "Role play 1: should Danlak fund a Bayesian statistics project?"
+    ]
+  },
+  {
+    "objectID": "course/exercises/danlak-intro.html#role-cards",
+    "href": "course/exercises/danlak-intro.html#role-cards",
+    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "section": "",
+    "text": "Click on your role to open its card.\n\n\n\n\n\n\nProject lead\n\n\n\n\n\nA recent PhD who is very keen on Bayesian statistics.\n\nYou want: the committee to fund the project.\nYou worry: that nobody will understand what a posterior distribution is.\n\n\n\n\n\n\n\n\n\n\nChair (CEO)\n\n\n\n\n\n\nYou want: a decision before the board meets at lunch.\nYou worry: that the board will ask what the money bought.\n\n\n\n\n\n\n\n\n\n\nAccountant\n\n\n\n\n\n\nYou want: to spend as little as possible, as late as possible.\nYou worry: about the word “postdoc”.\n\n\n\n\n\n\n\n\n\n\nMarketing officer\n\n\n\n\n\n\nYou want: a number for the packaging, such as “37% more flavour”.\nYou worry: that statistics will produce a range instead of a number.\n\n\n\n\n\n\n\n\n\n\nLab scientist\n\n\n\n\n\n\nYou want: to know why some batches fail.\nYou worry: that a model will blame your experiments.\nSecret: your cousin serviced Old Reliable last year.\n\n\n\n\n\n\n\n\n\n\nSoftware engineer\n\n\n\n\n\n\nYou want: code that someone other than its author can run.\nYou worry: that you will end up maintaining the model after the postdoc leaves.\n\n\n\n\n\n\n\n\n\n\nQuality assurance\n\n\n\n\n\n\nYou want: methods that an auditor from the food authority can follow.\nYou worry: that “the computer sampled it” will not satisfy an auditor.\n\n\n\n\n\n\n\n\n\n\nInvestor (optional)\n\n\n\n\n\n\nYou want: to know how it scales.\nYou worry: that you are missing out on whatever you read about on the plane.",
+    "crumbs": [
+      "Exercises",
+      "Role play 1: should Danlak fund a Bayesian statistics project?"
+    ]
   }
 ]
