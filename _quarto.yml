@@ -13,14 +13,18 @@ project:
   output-dir: "docs"
   render:
     - course/index.md
+    - course/timetable.md
     - course/assessment.md
     - course/probability.md
     - course/statistics.md
+    - course/exercises/code-exercises.md
     - course/exercises/probability-as-noise.md
     - course/exercises/calibrate-the-od-meter.md
     - course/exercises/fermentation-easy.md
     - course/exercises/tarot.md
     - course/exercises/intro_tarot.md
+    - course/exercises/role-play.md
+    - course/exercises/danlak-intro.md
     - course/motivating-example.ipynb
     - course/old/2025/index.md
     - course/old/2025/theory-1-introduction.md
@@ -48,6 +52,7 @@ website:
       - section: "Admin"
         contents:
         - course/index.md
+        - course/timetable.md
         - course/assessment.md
       - section: "Theory"
         contents:
@@ -55,11 +60,14 @@ website:
         - course/statistics.md
       - section: "Exercises"
         contents:
+        - course/exercises/code-exercises.md
         - course/exercises/probability-as-noise.md
         - course/exercises/calibrate-the-od-meter.md
         - course/exercises/fermentation-easy.md
         - course/exercises/tarot.md
         - course/exercises/intro_tarot.md
+        - course/exercises/role-play.md
+        - course/exercises/danlak-intro.md
       - section: "2025 course"
         contents:
         - text: "Introduction (2025)"

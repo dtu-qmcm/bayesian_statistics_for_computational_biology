@@ -22,10 +22,9 @@ Time | Activity
 9:00 - 9:30 | Welcome and introductions 
 9:30 - 10:00 | Talk: some good and bad things about Bayesian statistics
 10:00 - 11:30 | Exercise: should we fund the Bayesian statistics project?
-11:30 - 12:00 | Computer check / early lunch
-12:00 - 12:30 | Lunch
+11:30 - 12:30 | Lunch
 12:30 - 13:00 | Housekeeping: website, timetable, how to pass the course 
-13:00 - 14:00 | Exercise: Bayesian statistics tarot
+13:00 - 14:00 | Computer setup and how to do the code exercises
 14:00 - 14:30 | Recap, questions
 
 ### Tuesday January 5
@@ -38,8 +37,7 @@ Time | Activity
 9:30 - 11:00 | Self-directed learning about a probability topic
 11:00 - 11:30 | Share what you learned
 11:30 - 12:30 | Lunch
-12:30 - 13:00 | How to do the code exercises
-13:00 - 14:00 | Code exercises: probability
+12:30 - 14:00 | Code exercises: probability
 14:00 - 14:30 | Recap
 
 ### Wednesday January 6
@@ -53,7 +51,7 @@ Time | Activity
 10:30 - 11:30 | exercise: model optical density measurements
 11:30 - 12:30 | Lunch
 12:30 - 13:30 | Exercise: fermentation model (easy mode)
-13:30 - 14:30 | Fit some more models
+13:30 - 14:30 | Exercise: Bayesian statistics tarot
 
 ### Thursday January 7
 
