@@ -1,4 +1,17 @@
-"""TODO"""
+"""Functions for a Bayesian model of a batch fermentation with Monod kinetics.
+
+The model describes measurements of biomass, substrate and product amounts
+(g) in a fermenter at each of the timepoints in TIMEPOINTS (h). VOLUME gives
+the fermenter's volume (L). The module monod provides the function
+get_expected_data, which handles kinetics and simulation, so you don't need
+to worry about these. The focus here is on generic aspects of Bayesian
+statistical modelling.
+
+Fill in get_log_prior, get_log_likelihood and get_joint_log_density. After
+each one, run `uv run pytest` to check it. When all the tests pass, run
+`uv run python scripts/fit_fermentation.py` to fit the model to some
+simulated measurements.
+"""
 
 from jax import numpy as jnp
 from jaxtyping import Array, Float, ScalarLike
