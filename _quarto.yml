@@ -16,6 +16,7 @@ project:
     - course/timetable.md
     - course/assessment.md
     - course/probability.md
+    - course/jax.md
     - course/statistics.md
     - course/exercises/code-exercises.md
     - course/exercises/probability-code.md
@@ -57,6 +58,7 @@ website:
       - section: "Topic guides"
         contents:
         - course/probability.md
+        - course/jax.md
         - course/statistics.md
       - section: "Code exercises"
         contents:
