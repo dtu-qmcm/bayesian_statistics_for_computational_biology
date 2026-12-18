@@ -953,7 +953,7 @@
     "href": "course/probability.html",
     "title": "Probability",
     "section": "",
-    "text": "Bayesian statistics is based on probability, making probability a good first theoretical topic for our course.",
+    "text": "Bayesian statistics is based on probability, making probability a good first theoretical topic for our course.\n\n\n\nProbability space: a sample space, an event space and a probability function.\nSample space\nEvent and σ-algebra: the kind of thing that gets a probability.\nProbability axioms\nRandom variable\nMichael Betancourt, Probability theory (for scientists and engineers)\n\n\n\n\n\nJoint probability distribution\nChain rule\nMarginal distribution\n\n\n\n\n\nConditional probability\n\n\n\n\n\nBayes’ theorem\n\n\n\n\n\nIndependence\nConditional independence\n\n\n\n\n\nProbability mass function\nProbability density function",
     "crumbs": [
       "Topic guides",
       "Probability"
@@ -1166,6 +1166,105 @@
     "crumbs": [
       "Exercises",
       "How to do the code exercises"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#what-is-probability-mathematically",
+    "href": "course/probability.html#what-is-probability-mathematically",
+    "title": "Probability",
+    "section": "",
+    "text": "Probability space: a sample space, an event space and a probability function.\nSample space\nEvent and σ-algebra: the kind of thing that gets a probability.\nProbability axioms\nRandom variable\nMichael Betancourt, Probability theory (for scientists and engineers)",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#what-kind-of-things-does-probability-describe",
+    "href": "course/probability.html#what-kind-of-things-does-probability-describe",
+    "title": "Probability",
+    "section": "",
+    "text": "Probability interpretations\nBayesian probability",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#joint-probability",
+    "href": "course/probability.html#joint-probability",
+    "title": "Probability",
+    "section": "",
+    "text": "Joint probability distribution\nChain rule",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#conditional-probability",
+    "href": "course/probability.html#conditional-probability",
+    "title": "Probability",
+    "section": "",
+    "text": "Conditional probability",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#bayess-theorem",
+    "href": "course/probability.html#bayess-theorem",
+    "title": "Probability",
+    "section": "",
+    "text": "Bayes’ theorem",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#independence",
+    "href": "course/probability.html#independence",
+    "title": "Probability",
+    "section": "",
+    "text": "Independence\nConditional independence",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#mass-vs-density",
+    "href": "course/probability.html#mass-vs-density",
+    "title": "Probability",
+    "section": "",
+    "text": "Probability mass function\nProbability density function",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#marginal-probability",
+    "href": "course/probability.html#marginal-probability",
+    "title": "Probability",
+    "section": "",
+    "text": "Marginal distribution\nLaw of total probability",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/probability.html#joint-and-marginal-probability",
+    "href": "course/probability.html#joint-and-marginal-probability",
+    "title": "Probability",
+    "section": "",
+    "text": "Joint probability distribution\nChain rule\nMarginal distribution",
+    "crumbs": [
+      "Topic guides",
+      "Probability"
     ]
   }
 ]
