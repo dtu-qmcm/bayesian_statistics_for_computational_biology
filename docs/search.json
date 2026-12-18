@@ -433,7 +433,7 @@
     "href": "course/index.html",
     "title": "Welcome!",
     "section": "",
-    "text": "This is a course about Bayesian statistics, targeted at computational biologists\nThe course takes place over the first three weeks of January 2027 at DTU building 220. If you are taking or want to take that course, congratulations you are in the right place! If not, you may still find something interesting here!\n\n\nThe broad aim of the course is for you to learn what Bayesian statistics is, how to practice it and how to improve it.\nHere are some more detailed learning objectives:\n\nExplain common Bayesian statistics terms: space, probability space, prior distribution, measurement model, joint distribution, posterior distribution, Markov Chain Monte Carlo, regression, linear model, generalised linear model\nDetermine the space in which some data or parameters live (unconstrained Euclidean space, positive-constrained, simplex, etc.) and apply appropriate transformations\nDescribe how gradient-based Markov Chain Monte Carlo works\nFit a Bayesian statistical model with an embedded dynamical system based on a fed-batch fermentation process.\nModel a measurement apparatus with dropout effects and limited range of detection.\nDiagnose non-convergence, excessive autocorrelation and solver failures from gradient based Markov Chain Monte Carlo outputs\nEvaluate how well a statistical model fits some data\nChoose the right software for a Bayesian statistical modelling problem: high-level formula-based interface, probabilistic programming language or plain JAX.\nIndependently plan, implement and write up a project involving Bayesian statistics\nContribute to making computational Bayesian statistics better\n\n\n\n\nSee the assessment guide page.",
+    "text": "This is a course about Bayesian statistics, targeted at computational biologists\nThe course is on &lt;kurser.dtu.dk&gt; here.\nThe course takes place over the first three weeks of January 2027 at DTU building 220. If you are taking or want to take that course, congratulations you are in the right place! If not, you may still find something interesting here!\n\n\nThe course takes place in DTU building 220 on the ground floor, in room 111D (mornings) and 107D (afternoons).\nYou are also welcome to participate remotely via video call. For this you can use the outlook events’ teams links. Email Teddy if you would like an outlook invite.\n\n\n\nThe broad aim of the course is for you to learn what Bayesian statistics is, how to practice it and how to improve it.\nHere are some more detailed learning objectives:\n\nExplain common Bayesian statistics terms: space, probability space, prior distribution, measurement model, joint distribution, posterior distribution, Markov Chain Monte Carlo, regression, linear model, generalised linear model\nDetermine the space in which some data or parameters live (unconstrained Euclidean space, positive-constrained, simplex, etc.) and apply appropriate transformations\nDescribe how gradient-based Markov Chain Monte Carlo works\nFit a Bayesian statistical model with an embedded dynamical system based on a fed-batch fermentation process.\nModel a measurement apparatus with dropout effects and limited range of detection.\nDiagnose non-convergence, excessive autocorrelation and solver failures from gradient based Markov Chain Monte Carlo outputs\nEvaluate how well a statistical model fits some data\nChoose the right software for a Bayesian statistical modelling problem: high-level formula-based interface, probabilistic programming language or plain JAX.\nIndependently plan, implement and write up a project involving Bayesian statistics\nContribute to making computational Bayesian statistics better\n\n\n\n\nSee here.\n\n\n\nSee the assessment guide page.",
     "crumbs": [
       "Admin",
       "Welcome!"
@@ -466,7 +466,7 @@
     "href": "course/exercises/calibrate-the-od-meter.html",
     "title": "Exercise: calibrate an optical density meter",
     "section": "",
-    "text": "Exercise: calibrate an optical density meter",
+    "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]\n\n\n\nThe module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. Run the tests like this:\nuv sync\nuv run pytest\nAt first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function’s raise NotImplementedError line with your own code, pytest starts running that function’s tests and reports whether they pass or fail.\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
     "crumbs": [
       "Exercises",
       "Exercise: calibrate an optical density meter"
@@ -477,7 +477,7 @@
     "href": "course/exercises/intro_tarot.html",
     "title": "Exercise: General Bayesian statistics Tarot",
     "section": "",
-    "text": "The first Tarot reading of the course: form pairs and answer at least one question with the help of the Tarot deck, taking into account the meanings listed below.\nSee the introduction for more about Tarot reading and how to do these exercises.\n\n\nPentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts.\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
+    "text": "The first Tarot reading of the course: form pairs and answer at least one question with the help of the Tarot deck, taking into account the meanings listed below.\nSee the introduction for more about Tarot reading and how to do these exercises.\n\n\nPentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts: for example, we might interpret the five of pentacles as representing five measurements. What would you do with five measurements?\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
     "crumbs": [
       "Exercises",
       "Exercise: General Bayesian statistics Tarot"
@@ -810,7 +810,7 @@
     "href": "course/exercises/intro_tarot.html#suit-cards",
     "title": "Exercise: General Bayesian statistics Tarot",
     "section": "",
-    "text": "Pentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts.\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
+    "text": "Pentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts: for example, we might interpret the five of pentacles as representing five measurements. What would you do with five measurements?\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
     "crumbs": [
       "Exercises",
       "Exercise: General Bayesian statistics Tarot"
@@ -821,10 +821,219 @@
     "href": "course/assessment.html",
     "title": "Assessment guide",
     "section": "",
-    "text": "This page explains how the course is assessed.",
+    "text": "This page explains how the course is assessed.\n\n\nThe possible outcomes of taking the course are either pass or fail. It is very unlikely you will fail: in this case something has gone wrong and we (teachers) are very sorry.\nAssessment is based on a project that you will plan in the first two weeks of the course and carry out in week 3.\nThe aim of the project is to carry out and report a Bayesian statistical analysis.\n\n\n\nThere are two deliverables: a written report and a final presentation\nYour report should be breif (probably no more than 4 pages) and can be in any format you like. It should be self-contained, so that for example any graphs are part of the document.\nYour presentation should be 10 to 15 minutes long.\n\n\n\nThe deadline for handing in your written report is 8:00 on Friday January 22.\nYou will give your project presentation on Friday January 22.\n\n\n\nAfter reading your report and watching your presentation, someone should know:\n\nwhat problem did you decided to analyse?\nwhy did you choose this problem?\nwhat was the main question you wanted to answer?\nwhat is the precise mathematical definition of the model(s) you used?\nhow did you formulate your question in Bayesian terms?\nwhat were the results of any push-forward checks?\nwhat were the results of any computation diagnostics?\nwhat was good about your project?\nwhat problems or other limitations did you run into?",
     "crumbs": [
       "Admin",
       "Assessment guide"
+    ]
+  },
+  {
+    "objectID": "course/index.html#location",
+    "href": "course/index.html#location",
+    "title": "Welcome!",
+    "section": "",
+    "text": "The course takes place in DTU building 220 on the ground floor, in room 111D (mornings) and 107D (afternoons).\nYou are also welcome to participate remotely via video call. For this you can use the outlook events’ teams links. Email Teddy if you would like an outlook invite.",
+    "crumbs": [
+      "Admin",
+      "Welcome!"
+    ]
+  },
+  {
+    "objectID": "course/index.html#timetable",
+    "href": "course/index.html#timetable",
+    "title": "Welcome!",
+    "section": "",
+    "text": "See here.",
+    "crumbs": [
+      "Admin",
+      "Welcome!"
+    ]
+  },
+  {
+    "objectID": "course/timetable.html",
+    "href": "course/timetable.html",
+    "title": "Timetable",
+    "section": "",
+    "text": "This page explains what we will do on each day.\n\n\nEach day in weeks 1 and 2 we have a morning session from 9:00 to 12:00 and an afternoon session from 12:30 to 15:00.\nIn week 3 you will mostly work independently in project groups, as well as booking supervision meetings with the teachers.\n\n\n\nThe aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nExercise: should we fund the Bayesian statistics project?\n\n\n11:30 - 12:00\nComputer check / early lunch\n\n\n12:00 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nExercise: Bayesian statistics tarot\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHow to do the code exercises\n\n\n13:00 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nFit some more models\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm\n\n\n\n\n\n\n\nIn week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: should we fund the Bayesian statistics project?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nExercise: should we keep funding Bayesian statistics projects?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback\n\n\n\n\n\n\n\nIn week 3 you will analyse some data using Bayesian statistics, write up and submit the results as a report, then present your work to the group.\nYou can book meetings with the teachers during the week.\n\n\n10:00-11:30 Present your finished work to the group",
+    "crumbs": [
+      "Admin",
+      "Timetable"
+    ]
+  },
+  {
+    "objectID": "course/timetable.html#general",
+    "href": "course/timetable.html#general",
+    "title": "Timetable",
+    "section": "",
+    "text": "Each day in weeks 1 and 2 we have a morning session from 9:00 to 12:00 and an afternoon session from 12:30 to 15:00.\nIn week 3 you will mostly work independently in project groups, as well as booking supervision meetings with the teachers.",
+    "crumbs": [
+      "Admin",
+      "Timetable"
+    ]
+  },
+  {
+    "objectID": "course/timetable.html#week-1",
+    "href": "course/timetable.html#week-1",
+    "title": "Timetable",
+    "section": "",
+    "text": "The aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nExercise: should we fund the Bayesian statistics project?\n\n\n11:30 - 12:00\nComputer check / early lunch\n\n\n12:00 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nExercise: Bayesian statistics tarot\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHow to do the code exercises\n\n\n13:00 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nFit some more models\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm",
+    "crumbs": [
+      "Admin",
+      "Timetable"
+    ]
+  },
+  {
+    "objectID": "course/timetable.html#week-2",
+    "href": "course/timetable.html#week-2",
+    "title": "Timetable",
+    "section": "",
+    "text": "In week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: should we fund the Bayesian statistics project?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nExercise: should we keep funding Bayesian statistics projects?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback",
+    "crumbs": [
+      "Admin",
+      "Timetable"
+    ]
+  },
+  {
+    "objectID": "course/timetable.html#week-3",
+    "href": "course/timetable.html#week-3",
+    "title": "Timetable",
+    "section": "",
+    "text": "In week 3 you will analyse some data using Bayesian statistics, write up and submit the results as a report, then present your work to the group.\nYou can book meetings with the teachers during the week.\n\n\n10:00-11:30 Present your finished work to the group",
+    "crumbs": [
+      "Admin",
+      "Timetable"
+    ]
+  },
+  {
+    "objectID": "course/assessment.html#overview",
+    "href": "course/assessment.html#overview",
+    "title": "Assessment guide",
+    "section": "",
+    "text": "The possible outcomes of taking the course are either pass or fail. It is very unlikely you will fail: in this case something has gone wrong and we (teachers) are very sorry.\nAssessment is based on a project that you will plan in the first two weeks of the course and carry out in week 3.\nThe aim of the project is to carry out and report a Bayesian statistical analysis.",
+    "crumbs": [
+      "Admin",
+      "Assessment guide"
+    ]
+  },
+  {
+    "objectID": "course/assessment.html#deliverables",
+    "href": "course/assessment.html#deliverables",
+    "title": "Assessment guide",
+    "section": "",
+    "text": "There are two deliverables: a written report and a final presentation\nYour report should be breif (probably no more than 4 pages) and can be in any format you like. It should be self-contained, so that for example any graphs are part of the document.\nYour presentation should be 10 to 15 minutes long.",
+    "crumbs": [
+      "Admin",
+      "Assessment guide"
+    ]
+  },
+  {
+    "objectID": "course/assessment.html#dates",
+    "href": "course/assessment.html#dates",
+    "title": "Assessment guide",
+    "section": "",
+    "text": "The deadline for handing in your written report is 8:00 on Friday January 22.\nYou will give your project presentation on Friday January 22.",
+    "crumbs": [
+      "Admin",
+      "Assessment guide"
+    ]
+  },
+  {
+    "objectID": "course/assessment.html#what-to-put-in-your-report-and-presentation",
+    "href": "course/assessment.html#what-to-put-in-your-report-and-presentation",
+    "title": "Assessment guide",
+    "section": "",
+    "text": "After reading your report and watching your presentation, someone should know:\n\nwhat problem did you decided to analyse?\nwhy did you choose this problem?\nwhat was the main question you wanted to answer?\nwhat is the precise mathematical definition of the model(s) you used?\nhow did you formulate your question in Bayesian terms?\nwhat were the results of any push-forward checks?\nwhat were the results of any computation diagnostics?\nwhat was good about your project?\nwhat problems or other limitations did you run into?",
+    "crumbs": [
+      "Admin",
+      "Assessment guide"
+    ]
+  },
+  {
+    "objectID": "course/probability.html",
+    "href": "course/probability.html",
+    "title": "Probability",
+    "section": "",
+    "text": "Bayesian statistics is based on probability, making probability a good first theoretical topic for our course.",
+    "crumbs": [
+      "Theory",
+      "Probability"
+    ]
+  },
+  {
+    "objectID": "course/exercises/calibrate-the-od-meter.html#the-model",
+    "href": "course/exercises/calibrate-the-od-meter.html#the-model",
+    "title": "Exercise: calibrate an optical density meter",
+    "section": "",
+    "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]",
+    "crumbs": [
+      "Exercises",
+      "Exercise: calibrate an optical density meter"
+    ]
+  },
+  {
+    "objectID": "course/exercises/calibrate-the-od-meter.html#getting-started",
+    "href": "course/exercises/calibrate-the-od-meter.html#getting-started",
+    "title": "Exercise: calibrate an optical density meter",
+    "section": "",
+    "text": "The module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. Run the tests like this:\nuv sync\nuv run pytest\nAt first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function’s raise NotImplementedError line with your own code, pytest starts running that function’s tests and reports whether they pass or fail.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: calibrate an optical density meter"
+    ]
+  },
+  {
+    "objectID": "course/exercises/calibrate-the-od-meter.html#tasks",
+    "href": "course/exercises/calibrate-the-od-meter.html#tasks",
+    "title": "Exercise: calibrate an optical density meter",
+    "section": "",
+    "text": "Fill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: calibrate an optical density meter"
+    ]
+  },
+  {
+    "objectID": "course/exercises/fermentation-easy.html",
+    "href": "course/exercises/fermentation-easy.html",
+    "title": "Exercise: fermentation model (easy mode)",
+    "section": "",
+    "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.\n\n\n\nThe module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. If you haven’t already, install the course’s dependencies:\nuv sync\nThen run the tests like this:\nuv run pytest\n\n\n\n\nFill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: fermentation model (easy mode)"
+    ]
+  },
+  {
+    "objectID": "course/exercises/fermentation-easy.html#the-model",
+    "href": "course/exercises/fermentation-easy.html#the-model",
+    "title": "Exercise: fermentation model (easy mode)",
+    "section": "",
+    "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: fermentation model (easy mode)"
+    ]
+  },
+  {
+    "objectID": "course/exercises/fermentation-easy.html#getting-started",
+    "href": "course/exercises/fermentation-easy.html#getting-started",
+    "title": "Exercise: fermentation model (easy mode)",
+    "section": "",
+    "text": "The module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. If you haven’t already, install the course’s dependencies:\nuv sync\nThen run the tests like this:\nuv run pytest",
+    "crumbs": [
+      "Exercises",
+      "Exercise: fermentation model (easy mode)"
+    ]
+  },
+  {
+    "objectID": "course/exercises/fermentation-easy.html#tasks",
+    "href": "course/exercises/fermentation-easy.html#tasks",
+    "title": "Exercise: fermentation model (easy mode)",
+    "section": "",
+    "text": "Fill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
+    "crumbs": [
+      "Exercises",
+      "Exercise: fermentation model (easy mode)"
     ]
   }
 ]
