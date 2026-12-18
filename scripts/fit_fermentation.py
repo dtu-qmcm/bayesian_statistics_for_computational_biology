@@ -73,11 +73,12 @@ def simulate_measurements(
     key: jax.Array,
     log_parameters: LogParameters,
 ) -> jax.Array:
-    """TODO
+    """Simulate measurements with lognormal measurement error.
 
-    :param key:
-    :param log_parameters:
-    :returns:
+    :param key: JAX random key.
+    :param log_parameters: LogParameters object with the natural logarithm of
+        each kinetic parameter.
+    :returns: Array of simulated measurements with shape (n_timepoint, 3).
     """
     expected = get_expected_data(
         exponentiate_parameters(log_parameters),
@@ -90,10 +91,11 @@ def simulate_measurements(
 
 
 def get_chain_diagnostics(idata: az.InferenceData) -> dict[str, np.ndarray]:
-    """TODO
+    """Get diagnostics for each MCMC chain separately.
 
-    :param idata:
-    :returns:
+    :param idata: InferenceData object with posterior and sample_stats groups.
+    :returns: Dict mapping each diagnostic's name to an array with one value
+        per chain.
     """
     stats = idata.sample_stats
     min_ess = [
@@ -115,11 +117,12 @@ def get_timecourses(
     log_parameters: LogParameters,
     timepoints: jax.Array,
 ) -> jax.Array:
-    """TODO
+    """Simulate timecourses for a batch of parameter values.
 
-    :param log_parameters:
-    :param timepoints:
-    :returns:
+    :param log_parameters: LogParameters object whose fields are arrays with
+        shape (n_draw,).
+    :param timepoints: Array of times (h) with shape (n_timepoint,).
+    :returns: Array of amounts with shape (n_draw, n_timepoint, 3).
     """
     return jax.vmap(
         lambda p: get_expected_data(
@@ -136,11 +139,15 @@ def plot_timecourses(
     observed: jax.Array,
     path: Path,
 ) -> None:
-    """TODO
+    """Plot posterior timecourses with the measurements and save the figure.
 
-    :param posterior_log_parameters:
-    :param observed:
-    :param path:
+    Each panel shows one species: the posterior median and 90% interval of
+    its expected amount, its true timecourse and its measurements.
+
+    :param posterior_log_parameters: LogParameters object whose fields are
+        arrays of posterior draws with shape (n_chain, n_draw).
+    :param observed: Array of measurements with shape (n_timepoint, 3).
+    :param path: Path to save the figure to.
     """
     flat = jax.tree.map(lambda x: x.reshape(-1), posterior_log_parameters)
     n_total = jax.tree.leaves(flat)[0].shape[0]
@@ -198,7 +205,7 @@ def plot_timecourses(
 
 
 def main() -> None:
-    """TODO"""
+    """Simulate measurements, sample the posterior and save the results."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     log_file = OUTPUT_DIR / "progress.log"
     log_file.write_text("")
