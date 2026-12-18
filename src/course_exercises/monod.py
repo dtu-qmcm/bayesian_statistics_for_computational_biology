@@ -38,13 +38,19 @@ def exponentiate_parameters(log_parameters: LogParameters) -> Parameters:
 
 
 def get_monod_rates(
-    substrate_concentration: Float[Array, ""], parameters: Parameters
+    substrate_concentration: Float[Array, ""],
+    parameters: Parameters,
 ) -> tuple[Float[Array, ""], Float[Array, ""], Float[Array, ""]]:
-    """TODO
+    """Get the specific growth, production and substrate uptake rates.
 
-    :param substrate_concentration:
-    :param parameters:
-    :returns:
+    Growth follows Monod kinetics, production grows in proportion to growth,
+    and uptake feeds both, with yields Y_xs and Y_ps.
+
+    :param substrate_concentration: Substrate concentration (g/L).
+    :param parameters: Parameters object with the kinetic parameters on their
+        natural scale.
+    :returns: Tuple of specific growth, production and uptake rates, each per
+        unit of biomass (1/h).
     """
     growth = (parameters.mu_max * substrate_concentration) / (
         parameters.ks + substrate_concentration
@@ -73,7 +79,7 @@ def get_monod_derivatives(
     biomass, substrate, _ = y
     growth, production, uptake = get_monod_rates(substrate / volume, parameters)
     return jnp.array(
-        [growth * biomass, -uptake * biomass, production * biomass]
+        [growth * biomass, -uptake * biomass, production * biomass],
     )
 
 

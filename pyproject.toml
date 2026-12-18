@@ -51,4 +51,5 @@ addopts = "-rs"
 line-length = 80
 
 [tool.ruff.lint]
+extend-select = ["COM812"]
 ignore = ["F722"]
