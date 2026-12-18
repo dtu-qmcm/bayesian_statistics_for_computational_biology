@@ -21,6 +21,7 @@ project:
     - course/exercises/probability-code.md
     - course/exercises/calibrate-the-od-meter.md
     - course/exercises/fermentation-easy.md
+    - course/exercises/leapfrog.md
     - course/exercises/tarot.md
     - course/exercises/intro_tarot.md
     - course/exercises/role-play.md
@@ -67,6 +68,8 @@ website:
           href: course/exercises/calibrate-the-od-meter.md
         - text: "Fermentation model (easy mode)"
           href: course/exercises/fermentation-easy.md
+        - text: "Fix a leapfrog integrator"
+          href: course/exercises/leapfrog.md
       - section: "Tarot reading"
         contents:
         - course/exercises/tarot.md
