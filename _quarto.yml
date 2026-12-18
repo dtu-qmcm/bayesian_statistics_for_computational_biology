@@ -18,6 +18,7 @@ project:
     - course/statistics.md
     - course/exercises/probability-as-noise.md
     - course/exercises/calibrate-the-od-meter.md
+    - course/exercises/fermentation-easy.md
     - course/exercises/tarot.md
     - course/exercises/intro_tarot.md
     - course/motivating-example.ipynb
@@ -56,6 +57,7 @@ website:
         contents:
         - course/exercises/probability-as-noise.md
         - course/exercises/calibrate-the-od-meter.md
+        - course/exercises/fermentation-easy.md
         - course/exercises/tarot.md
         - course/exercises/intro_tarot.md
       - section: "2025 course"
