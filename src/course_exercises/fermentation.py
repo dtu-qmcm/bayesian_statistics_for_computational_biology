@@ -29,8 +29,10 @@ def get_log_prior(log_parameters: LogParameters) -> Float[Array, ""]:
     """Get the log prior density of the log-scale kinetic parameters.
 
     Each parameter has a normal prior with location from PRIOR_LOC and scale
-    from PRIOR_SCALE. Hint: jax.tree.map can apply a function to matching
-    fields of several LogParameters.
+    from PRIOR_SCALE.
+
+    Hint: jax.tree.map can apply a function to matching fields of several
+    LogParameters.
 
     :param log_parameters: Natural logarithm of each kinetic parameter.
     :returns: The total log prior density.
@@ -60,12 +62,20 @@ def get_log_likelihood(
 
 def get_joint_log_density(
     log_parameters: LogParameters,
-    observed: Float[Array, "n_timepoint 3"],
+    observed_measurements: Float[Array, "n_timepoint 3"],
 ) -> Float[Array, ""]:
-    """TODO
+    """Get the joint log density for some log-scale parameters and measurements.
 
-    :param log_parameters:
-    :param observed:
-    :returns:
+    The joint log density adds the log prior density of the parameters to the
+    log likelihood of the measurements.
+
+    Hint: to get the expected measurements, exponentiate the parameters with
+    monod.exponentiate_parameters, then pass them to monod.get_expected_data
+    along with Y0, TIMEPOINTS and VOLUME.
+
+    :param log_parameters: Natural logarithm of each kinetic parameter.
+    :param observed_measurements: Array of observed measurements with shape
+        (n_timepoint, 3).
+    :returns: The joint log density, as a single number.
     """
     raise NotImplementedError
