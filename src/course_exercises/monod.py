@@ -23,10 +23,12 @@ class LogParameters(eqx.Module):
 
 
 def exponentiate_parameters(log_parameters: LogParameters) -> Parameters:
-    """TODO
+    """Convert log-scale kinetic parameters to their natural scale.
 
-    :param log_parameters:
-    :returns:
+    :param log_parameters: LogParameters object with the natural logarithm of
+        each kinetic parameter.
+    :returns: Parameters object with the kinetic parameters on their natural
+        scale.
     """
     return Parameters(
         mu_max=jnp.exp(log_parameters.log_mu_max),
