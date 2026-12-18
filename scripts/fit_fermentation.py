@@ -14,6 +14,10 @@ from pathlib import Path
 
 import arviz as az
 import jax
+import matplotlib
+
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
 import numpy as np
 import pandas as pd
 from jax import numpy as jnp
@@ -30,6 +34,13 @@ SEED = 1234
 N_WARMUP = 500
 N_SAMPLE = 500
 INIT_SD = 0.1
+N_PLOT_DRAW = 200
+N_PLOT_TIMEPOINT = 100
+SPECIES = ["Biomass", "Substrate", "Product"]
+COLOR = "#257de0"
+BAND_COLOR = "#b6d5f8"
+TEXT_COLOR = "#191919"
+MUTED_COLOR = "#666666"
 OUTPUT_DIR = Path("results") / "fermentation"
 TRUE_LOG_PARAMETERS = LogParameters(
     log_mu_max=jnp.log(1.5),
@@ -94,6 +105,92 @@ def get_chain_diagnostics(idata: az.InferenceData) -> dict[str, np.ndarray]:
     }
 
 
+def get_timecourses(
+    log_parameters: LogParameters,
+    timepoints: jax.Array,
+) -> jax.Array:
+    """TODO
+
+    :param log_parameters:
+    :param timepoints:
+    :returns:
+    """
+    return jax.vmap(
+        lambda p: get_expected_data(
+            exponentiate_parameters(p),
+            fermentation.Y0,
+            timepoints,
+            fermentation.VOLUME,
+        ),
+    )(log_parameters)
+
+
+def plot_timecourses(
+    posterior_log_parameters: LogParameters,
+    observed: jax.Array,
+    path: Path,
+) -> None:
+    """TODO
+
+    :param posterior_log_parameters:
+    :param observed:
+    :param path:
+    """
+    flat = jax.tree.map(lambda x: x.reshape(-1), posterior_log_parameters)
+    n_total = jax.tree.leaves(flat)[0].shape[0]
+    keep = np.linspace(0, n_total - 1, N_PLOT_DRAW).astype(int)
+    draws = jax.tree.map(lambda x: x[keep], flat)
+    timepoints = jnp.linspace(
+        0.01,
+        float(fermentation.TIMEPOINTS[-1]),
+        N_PLOT_TIMEPOINT,
+    )
+    timecourses = np.asarray(get_timecourses(draws, timepoints))
+    true = np.asarray(
+        get_timecourses(
+            jax.tree.map(lambda x: x[None], TRUE_LOG_PARAMETERS),
+            timepoints,
+        )[0],
+    )
+    low, median, high = np.nanquantile(timecourses, [0.05, 0.5, 0.95], axis=0)
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3), sharex=True)
+    for i, (ax, species) in enumerate(zip(axes, SPECIES, strict=True)):
+        ax.fill_between(
+            timepoints,
+            low[:, i],
+            high[:, i],
+            color=BAND_COLOR,
+            linewidth=0,
+            label="Posterior 90% interval",
+        )
+        ax.plot(timepoints, median[:, i], color=COLOR, lw=2, label="Median")
+        ax.plot(
+            timepoints,
+            true[:, i],
+            color=MUTED_COLOR,
+            lw=1,
+            ls="--",
+            label="True",
+        )
+        ax.scatter(
+            fermentation.TIMEPOINTS,
+            observed[:, i],
+            s=20,
+            color=TEXT_COLOR,
+            zorder=3,
+            label="Measurement",
+        )
+        ax.set_xlabel("Time (h)", color=TEXT_COLOR)
+        ax.set_ylabel(f"{species} (g)", color=TEXT_COLOR)
+        ax.set_ylim(bottom=0)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(colors=MUTED_COLOR)
+    axes[1].legend(frameon=False, fontsize="small", loc="upper right")
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     """TODO"""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -154,6 +251,7 @@ def main() -> None:
         log_file,
     )
     print(summary[["mean", "sd", "true", "ess_bulk", "r_hat"]])
+    plot_timecourses(states.position, observed, OUTPUT_DIR / "timecourses.png")
     log_progress(f"Saved results in {OUTPUT_DIR}", log_file)
 
 
