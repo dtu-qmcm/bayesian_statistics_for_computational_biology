@@ -39,13 +39,13 @@ def get_log_prior(log_parameters: LogParameters) -> Float[Array, ""]:
 
 
 def get_log_likelihood(
-    observed: Float[Array, "n_timepoint 3"],
-    expected: Float[Array, "n_timepoint 3"],
+    observed_measurements: Float[Array, "n_timepoint 3"],
+    expected_measurements: Float[Array, "n_timepoint 3"],
 ) -> Float[Array, ""]:
     """TODO
 
-    :param observed:
-    :param expected:
+    :param observed_measurements:
+    :param expected_measurements:
     :returns:
     """
     raise NotImplementedError
