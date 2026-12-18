@@ -1,4 +1,10 @@
-"""TODO"""
+"""Fit the fermentation model to simulated measurements.
+
+Run this script after completing the functions in course_exercises.fermentation.
+It simulates measurements from known parameter values, samples the posterior
+with one MCMC chain per CPU core, then saves the draws, diagnostics and a plot
+of the timecourses in OUTPUT_DIR.
+"""
 
 import os
 
@@ -52,10 +58,10 @@ TRUE_LOG_PARAMETERS = LogParameters(
 
 
 def log_progress(message: str, log_file: Path) -> None:
-    """TODO
+    """Print a timestamped message and append it to a log file.
 
-    :param message:
-    :param log_file:
+    :param message: Message to record.
+    :param log_file: Path of the log file.
     """
     line = f"{time.strftime('%H:%M:%S')} {message}"
     print(line, flush=True)
