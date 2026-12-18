@@ -1,4 +1,4 @@
-# Role play: should we fund the Bayesian statistics project?
+# How to do the role play exercises
 
 Three times during the course you will sit on the management committee of Danlak, a fictional fermentation start-up, and decide whether to spend money on Bayesian statistics. This page explains how the sessions work. Each session has its own page with the scenario and the role cards.
 

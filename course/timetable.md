@@ -21,7 +21,7 @@ Time | Activity
 ---- | --------
 9:00 - 9:30 | Welcome and introductions 
 9:30 - 10:00 | Talk: some good and bad things about Bayesian statistics
-10:00 - 11:30 | Exercise: should we fund the Bayesian statistics project?
+10:00 - 11:30 | Role play meeting 1: Bayesian statistics?
 11:30 - 12:30 | Lunch
 12:30 - 13:00 | Housekeeping: website, timetable, how to pass the course 
 13:00 - 14:00 | Computer setup and how to do the code exercises
@@ -92,7 +92,7 @@ Time | Activity
 9:00 - 9:15 | Recap and plan for today
 9:15 - 11:30 | Fermentation model (hard mode)
 11:30 - 12:30 | Lunch
-12:30 - 13:30 | Exercise: should we fund the Bayesian statistics project?
+12:30 - 13:30 | Role play meeting 2: Bayesian fermentation model?
 13:30 - 14:30 | Project work
 
 ### Tuesday January 12
@@ -137,7 +137,7 @@ Time | Activity
 ---- | --------
 9:00 - 9:30 | Recap and plan for today
 9:30 - 10:30 | What are the biggest problems and opportunities?
-10:30 - 11:30 | Exercise: should we keep funding Bayesian statistics projects?
+10:30 - 11:30 | Role play meeting 3: Keep using Bayesian statistics?
 11:30 - 12:30 | Lunch
 13:00 - 14:30 | Project plan presentations and feedback
 

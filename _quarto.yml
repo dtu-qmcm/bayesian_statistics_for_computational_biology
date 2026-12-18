@@ -18,7 +18,6 @@ project:
     - course/probability.md
     - course/statistics.md
     - course/exercises/code-exercises.md
-    - course/exercises/probability-as-noise.md
     - course/exercises/probability-code.md
     - course/exercises/calibrate-the-od-meter.md
     - course/exercises/fermentation-easy.md
@@ -59,15 +58,22 @@ website:
         contents:
         - course/probability.md
         - course/statistics.md
-      - section: "Exercises"
+      - section: "Code exercises"
         contents:
         - course/exercises/code-exercises.md
-        - course/exercises/probability-as-noise.md
-        - course/exercises/probability-code.md
-        - course/exercises/calibrate-the-od-meter.md
-        - course/exercises/fermentation-easy.md
+        - text: "Probability with Danlak's batch records"
+          href: course/exercises/probability-code.md
+        - text: "Calibrate an optical density meter"
+          href: course/exercises/calibrate-the-od-meter.md
+        - text: "Fermentation model (easy mode)"
+          href: course/exercises/fermentation-easy.md
+      - section: "Tarot reading"
+        contents:
         - course/exercises/tarot.md
-        - course/exercises/intro_tarot.md
+        - text: "General Bayesian statistics Tarot"
+          href: course/exercises/intro_tarot.md
+      - section: "Role play exercises"
+        contents:
         - course/exercises/role-play.md
         - course/exercises/danlak-intro.md
       - section: "2025 course"

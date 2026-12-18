@@ -1,4 +1,4 @@
-# Role play 1: should Danlak fund a Bayesian statistics project?
+# Meeting 1: Bayesian statistics?
 
 ![](../img/danlak-logo.svg){fig-alt="Danlak logo: a black salmiak diamond with a budding yeast cell, and the slogan 'Liquorice, but make it biotech.'" width="60%"}
 

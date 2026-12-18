@@ -380,7 +380,7 @@
     "section": "",
     "text": "We will use Tarot reading as an exercise for researching and discussing statistical concepts. This page explains how to do this.\nNote, if you are uncomfortable with Tarot, or for any reason would prefer a different , please mention this to a teacher and we will find a different way of getting to the same\n\n\nTarot reading is a form of fortune telling involving a special deck of playing cards with evocative illustrations (here is the most famous set).\nThe deck involves four suits called wands, cups, swords and pentacles (these are alternative names for clubs, hearts, spades and diamonds) and 22 extra face cards called “major arcana”.\nIn a typical reading, a questioner, possibly with help from a reader, thinks of a question, chooses some cards then arranges them face down in a pattern called a “spread”, with the positions in the pattern indicating some meaning. For example, a three card spread might represent the past, present and future. They then turn the cards over and use them as a prompt to think or talk about the answer to their question.\nThere are no rules for how to interpret the cards, but there is no shortage of starting points. First, there is a lot going on in the pictures: you can just ask how the things in the picture make you feel and how they relate to your question and spread. For more inspiration there is a large amount of material online about the cards’ many-layered mystical meanings: this card list is a good starting point. You may want to use the convention that a card’s orientation (i.e. whether it is right-way-up or upside-down) indicates whether to focus on good or bad connotations.\n\n\n\nFirst, find a partner and decide who will be the questioner and who will be the reader.\nThen decide a question to discuss. Any question works: open-ended questions leave a lot of room for interpretation, but it can also be fun to ask extremely specific ones! Here are some lists of questions for inspiration.\nNow choose a spread. Feel free to research, but in my opinion the three card past-present-future spread is a good default.\nNow conduct the reading. Lay out the cards face down in your chosen spread, then turn them over one by one and discuss the answer to your question as it emerges! The only twist on a standard Tarot reading is that, as well as its other meanings and connotations, in this exercise each card represents a learning concept, which you can find on the page for the exercise. Try to incorporate the concepts into your discussion: it’s fine to look them up on the internet.",
     "crumbs": [
-      "Exercises",
+      "Tarot reading",
       "Deepen your knowledge of Bayesian statistics with Tarot"
     ]
   },
@@ -391,7 +391,7 @@
     "section": "",
     "text": "Tarot reading is a form of fortune telling involving a special deck of playing cards with evocative illustrations (here is the most famous set).\nThe deck involves four suits called wands, cups, swords and pentacles (these are alternative names for clubs, hearts, spades and diamonds) and 22 extra face cards called “major arcana”.\nIn a typical reading, a questioner, possibly with help from a reader, thinks of a question, chooses some cards then arranges them face down in a pattern called a “spread”, with the positions in the pattern indicating some meaning. For example, a three card spread might represent the past, present and future. They then turn the cards over and use them as a prompt to think or talk about the answer to their question.\nThere are no rules for how to interpret the cards, but there is no shortage of starting points. First, there is a lot going on in the pictures: you can just ask how the things in the picture make you feel and how they relate to your question and spread. For more inspiration there is a large amount of material online about the cards’ many-layered mystical meanings: this card list is a good starting point. You may want to use the convention that a card’s orientation (i.e. whether it is right-way-up or upside-down) indicates whether to focus on good or bad connotations.",
     "crumbs": [
-      "Exercises",
+      "Tarot reading",
       "Deepen your knowledge of Bayesian statistics with Tarot"
     ]
   },
@@ -402,7 +402,7 @@
     "section": "",
     "text": "First, find a partner and decide who will be the questioner and who will be the reader.\nThen decide a question to discuss. Any question works: open-ended questions leave a lot of room for interpretation, but it can also be fun to ask extremely specific ones! Here are some lists of questions for inspiration.\nNow choose a spread. Feel free to research, but in my opinion the three card past-present-future spread is a good default.\nNow conduct the reading. Lay out the cards face down in your chosen spread, then turn them over one by one and discuss the answer to your question as it emerges! The only twist on a standard Tarot reading is that, as well as its other meanings and connotations, in this exercise each card represents a learning concept, which you can find on the page for the exercise. Try to incorporate the concepts into your discussion: it’s fine to look them up on the internet.",
     "crumbs": [
-      "Exercises",
+      "Tarot reading",
       "Deepen your knowledge of Bayesian statistics with Tarot"
     ]
   },
@@ -415,17 +415,6 @@
     "crumbs": [
       "Exercises",
       "Deepen your knowledge of Bayesian statistics with Tarot"
-    ]
-  },
-  {
-    "objectID": "course/exercises/probability-as-noise.html",
-    "href": "course/exercises/probability-as-noise.html",
-    "title": "Exercise: probability as a measure of noise",
-    "section": "",
-    "text": "Discuss with your neighbour how to model one these measurement setups probabilistically",
-    "crumbs": [
-      "Exercises",
-      "Exercise: probability as a measure of noise"
     ]
   },
   {
@@ -468,8 +457,8 @@
     "section": "",
     "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]\n\n\n\nThe module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
     "crumbs": [
-      "Exercises",
-      "Exercise: calibrate an optical density meter"
+      "Code exercises",
+      "Calibrate an optical density meter"
     ]
   },
   {
@@ -479,8 +468,8 @@
     "section": "",
     "text": "The first Tarot reading of the course: form pairs and answer at least one question with the help of the Tarot deck, taking into account the meanings listed below.\nSee the introduction for more about Tarot reading and how to do these exercises.\n\n\nPentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts: for example, we might interpret the five of pentacles as representing five measurements. What would you do with five measurements?\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
     "crumbs": [
-      "Exercises",
-      "Exercise: General Bayesian statistics Tarot"
+      "Tarot reading",
+      "General Bayesian statistics Tarot"
     ]
   },
   {
@@ -812,8 +801,8 @@
     "section": "",
     "text": "Pentacles: Measurement Swords: Information Cups: Variation Wands: Computation\nNumbers mean amounts: for example, we might interpret the five of pentacles as representing five measurements. What would you do with five measurements?\nFace cards mean: - Page = zero - Knight = more - Queen = the right amount - King = infinity",
     "crumbs": [
-      "Exercises",
-      "Exercise: General Bayesian statistics Tarot"
+      "Tarot reading",
+      "General Bayesian statistics Tarot"
     ]
   },
   {
@@ -854,7 +843,7 @@
     "href": "course/timetable.html",
     "title": "Timetable",
     "section": "",
-    "text": "This page explains what we will do on each day.\n\n\nEach day in weeks 1 and 2 we have a morning session from 9:00 to 12:00 and an afternoon session from 12:30 to 15:00.\nIn week 3 you will mostly work independently in project groups, as well as booking supervision meetings with the teachers.\n\n\n\nThe aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nExercise: should we fund the Bayesian statistics project?\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nComputer setup and how to do the code exercises\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nExercise: Bayesian statistics tarot\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm\n\n\n\n\n\n\n\nIn week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: should we fund the Bayesian statistics project?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nExercise: should we keep funding Bayesian statistics projects?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback\n\n\n\n\n\n\n\nIn week 3 you will analyse some data using Bayesian statistics, write up and submit the results as a report, then present your work to the group.\nYou can book meetings with the teachers during the week.\n\n\n10:00-11:30 Present your finished work to the group",
+    "text": "This page explains what we will do on each day.\n\n\nEach day in weeks 1 and 2 we have a morning session from 9:00 to 12:00 and an afternoon session from 12:30 to 15:00.\nIn week 3 you will mostly work independently in project groups, as well as booking supervision meetings with the teachers.\n\n\n\nThe aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nRole play meeting 1: Bayesian statistics?\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nComputer setup and how to do the code exercises\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nExercise: Bayesian statistics tarot\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm\n\n\n\n\n\n\n\nIn week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nRole play meeting 2: Bayesian fermentation model?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nRole play meeting 3: Keep using Bayesian statistics?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback\n\n\n\n\n\n\n\nIn week 3 you will analyse some data using Bayesian statistics, write up and submit the results as a report, then present your work to the group.\nYou can book meetings with the teachers during the week.\n\n\n10:00-11:30 Present your finished work to the group",
     "crumbs": [
       "Admin",
       "Timetable"
@@ -876,7 +865,7 @@
     "href": "course/timetable.html#week-1",
     "title": "Timetable",
     "section": "",
-    "text": "The aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nExercise: should we fund the Bayesian statistics project?\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nComputer setup and how to do the code exercises\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nExercise: Bayesian statistics tarot\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm",
+    "text": "The aim in the first week is to expose you to the main concepts of Bayesian statistics and get you up and running with your own models.\n\n\nTheme: How and why to take this course\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nWelcome and introductions\n\n\n9:30 - 10:00\nTalk: some good and bad things about Bayesian statistics\n\n\n10:00 - 11:30\nRole play meeting 1: Bayesian statistics?\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nHousekeeping: website, timetable, how to pass the course\n\n\n13:00 - 14:00\nComputer setup and how to do the code exercises\n\n\n14:00 - 14:30\nRecap, questions\n\n\n\n\n\n\nTheme: Probability\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:00\nSelf-directed learning about a probability topic\n\n\n11:00 - 11:30\nShare what you learned\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nCode exercises: probability\n\n\n14:00 - 14:30\nRecap\n\n\n\n\n\n\nTheme: Statistical Models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat is a Bayesian statistical model?\n\n\n10:30 - 11:30\nexercise: model optical density measurements\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: fermentation model (easy mode)\n\n\n13:30 - 14:30\nExercise: Bayesian statistics tarot\n\n\n\n\n\n\nTheme: Markov Chain Monte Carlo\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 11:30\nGradient-based MCMC\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nGuided exercise: write your own sampler\n\n\n\n\n\n\nTheme: Diagnostics and evaluation\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nDiagnostics and evaluation intro\n\n\n10:00 - 11:30\nCode exercise: fix the sampler, compare the models\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:00\nMCMC software: formulae, PPLs, plain JAX\n\n\n13:00 - 14:00\nExercise: fit the same model with different software\n\n\n14:00 - 14:30\nProject brainstorm",
     "crumbs": [
       "Admin",
       "Timetable"
@@ -887,7 +876,7 @@
     "href": "course/timetable.html#week-2",
     "title": "Timetable",
     "section": "",
-    "text": "In week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nExercise: should we fund the Bayesian statistics project?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nExercise: should we keep funding Bayesian statistics projects?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback",
+    "text": "In week 2 you will go over the topics from week 1 in more detail while planning out your project and exploring the latest developments in Bayesian statistics.\n\n\nTheme: Embedded dynamical systems\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:15\nRecap and plan for today\n\n\n9:15 - 11:30\nFermentation model (hard mode)\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 13:30\nRole play meeting 2: Bayesian fermentation model?\n\n\n13:30 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Difficult models\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n11:30 - 12:30\nLunch\n\n\n\n\n\n\nTheme: The state of the art\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:00\nRecent developments in samplers and models\n\n\n10:00 - 11:30\nA bit about what we are working on\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:00\nLearn and present about a recent development or trend\n\n\n14:00 - 14:30\nProject work\n\n\n\n\n\n\nTheme: Small improvements\n\n\n\n\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nBayesian statistics tarot again\n\n\n10:30 - 11:30\nContribute to the course repository\n\n\n11:30 - 12:30\nLunch\n\n\n12:30 - 14:30\nPlan and present a contribution to a popular open source statistical software project\n\n\n\n\n\n\nTheme: What next for Bayesian statistics?\n\n\n\nTime\nActivity\n\n\n\n\n9:00 - 9:30\nRecap and plan for today\n\n\n9:30 - 10:30\nWhat are the biggest problems and opportunities?\n\n\n10:30 - 11:30\nRole play meeting 3: Keep using Bayesian statistics?\n\n\n11:30 - 12:30\nLunch\n\n\n13:00 - 14:30\nProject plan presentations and feedback",
     "crumbs": [
       "Admin",
       "Timetable"
@@ -966,8 +955,8 @@
     "section": "",
     "text": "You have an optical density meter and some samples of known concentration. In this exercise you will write a Bayesian model that links the meter’s readings to the samples’ concentrations, so that later you can use the meter to measure samples of unknown concentration.\nThe model assumes that the meter’s expected reading increases linearly with concentration, and that normally distributed noise moves each reading away from its expected value:\n\\[\n\\begin{align*}\nod_i &\\sim N(\\alpha + \\beta \\cdot c_i, \\sigma) \\\\\n\\alpha &\\sim N(0, 0.1) \\\\\n\\beta &\\sim N(1, 1) \\\\\n\\sigma &\\sim HN(0.1)\n\\end{align*}\n\\]",
     "crumbs": [
-      "Exercises",
-      "Exercise: calibrate an optical density meter"
+      "Code exercises",
+      "Calibrate an optical density meter"
     ]
   },
   {
@@ -977,8 +966,8 @@
     "section": "",
     "text": "The module src/course_exercises/od_calibration.py contains four unfinished functions, and tests/test_od_calibration.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.",
     "crumbs": [
-      "Exercises",
-      "Exercise: calibrate an optical density meter"
+      "Code exercises",
+      "Calibrate an optical density meter"
     ]
   },
   {
@@ -988,8 +977,8 @@
     "section": "",
     "text": "Fill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return. You may find jax.scipy.stats.norm.logpdf useful.",
     "crumbs": [
-      "Exercises",
-      "Exercise: calibrate an optical density meter"
+      "Code exercises",
+      "Calibrate an optical density meter"
     ]
   },
   {
@@ -999,8 +988,8 @@
     "section": "",
     "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.\n\n\n\nThe module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.\n\n\n\n\nFill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
     "crumbs": [
-      "Exercises",
-      "Exercise: fermentation model (easy mode)"
+      "Code exercises",
+      "Fermentation model (easy mode)"
     ]
   },
   {
@@ -1010,8 +999,8 @@
     "section": "",
     "text": "In this exercise you will write the joint log density of a Bayesian statistical model of a batch fermentation. The model links measurements of biomass, substrate and product to five kinetic parameters through a system of ordinary differential equations with Monod kinetics. The module src/course_exercises/monod.py solves these equations for you, so you can concentrate on the statistical parts of the model.\nWriting \\(y_{ts}\\) for the measured amount of species \\(s\\) at time \\(t\\), \\(\\hat{y}_{ts}(\\theta)\\) for the amount that the differential equations predict given kinetic parameters \\(\\theta\\), and \\(\\theta_k\\) for the \\(k\\)-th kinetic parameter, the model is:\n\\[\n\\begin{align*}\n\\ln y_{ts} &\\sim N(\\ln \\hat{y}_{ts}(\\theta), \\sigma_y) \\\\\n\\ln \\theta_k &\\sim N(m_k, s_k)\n\\end{align*}\n\\]\nThe module src/course_exercises/fermentation.py sets \\(\\sigma_y\\) in the constant SIGMA_Y, and each \\(m_k\\) and \\(s_k\\) in the constants PRIOR_LOC and PRIOR_SCALE.",
     "crumbs": [
-      "Exercises",
-      "Exercise: fermentation model (easy mode)"
+      "Code exercises",
+      "Fermentation model (easy mode)"
     ]
   },
   {
@@ -1021,8 +1010,8 @@
     "section": "",
     "text": "The module src/course_exercises/fermentation.py contains three unfinished functions, and tests/test_fermentation.py contains tests that check them. See how to do the code exercises for how to set up and run the tests.",
     "crumbs": [
-      "Exercises",
-      "Exercise: fermentation model (easy mode)"
+      "Code exercises",
+      "Fermentation model (easy mode)"
     ]
   },
   {
@@ -1032,96 +1021,96 @@
     "section": "",
     "text": "Fill in get_log_prior, get_log_likelihood and get_joint_log_density, running the tests after each one. Each function’s docstring describes what it should return.\nWhen all the tests pass, fit the model to some simulated measurements:\nuv run python scripts/fit_fermentation.py\nLook at the plot results/fermentation/timecourses.png. How well do the model’s timecourses match the measurements and the true timecourses? The same folder also contains a posterior summary and some diagnostics, which we will look at more closely later in the course.",
     "crumbs": [
-      "Exercises",
-      "Exercise: fermentation model (easy mode)"
+      "Code exercises",
+      "Fermentation model (easy mode)"
     ]
   },
   {
     "objectID": "course/exercises/role-play.html",
     "href": "course/exercises/role-play.html",
-    "title": "Role play: should we fund the Bayesian statistics project?",
+    "title": "How to do the role play exercises",
     "section": "",
     "text": "Three times during the course you will sit on the management committee of Danlak, a fictional fermentation start-up, and decide whether to spend money on Bayesian statistics. This page explains how the sessions work. Each session has its own page with the scenario and the role cards.\nDanlak and everyone who works there are fictional. Any resemblance to real companies or people is a coincidence.\n\n\nEveryone in the room, teachers included, takes one role. A student plays the chair. Read only your own role card, and stay in role until the debrief. Feel free to exaggerate.\n\n\n\n\n\n\n\n\n\n\n\n\nPhase\n90 minutes\n60 minutes\nWhat happens\n\n\n\n\nPrepare\n10\n5\nRead your role card and plan what you want from the meeting.\n\n\nPitch\n5\n5\nThe project lead proposes the project.\n\n\nCommittee meeting\n35\n25\nThe chair runs the discussion. Question the proposal from your role’s point of view.\n\n\nDecision\n10\n5\nThe committee decides to fund the project, refuse it or fund it with conditions, and agrees one sentence of reasons.\n\n\nDebrief\n30\n20\nOut of role, discuss the questions below.\n\n\n\n\n\n\n\nWhich arguments persuaded you, and why?\nWhich objections to Bayesian statistics were fair?\nWhat would make the proposal better?",
     "crumbs": [
-      "Exercises",
-      "Role play: should we fund the Bayesian statistics project?"
+      "Role play exercises",
+      "How to do the role play exercises"
     ]
   },
   {
     "objectID": "course/exercises/role-play.html#roles",
     "href": "course/exercises/role-play.html#roles",
-    "title": "Role play: should we fund the Bayesian statistics project?",
+    "title": "How to do the role play exercises",
     "section": "",
     "text": "Everyone in the room, teachers included, takes one role. A student plays the chair. Read only your own role card, and stay in role until the debrief. Feel free to exaggerate.",
     "crumbs": [
-      "Exercises",
-      "Role play: should we fund the Bayesian statistics project?"
+      "Role play exercises",
+      "How to do the role play exercises"
     ]
   },
   {
     "objectID": "course/exercises/role-play.html#how-a-session-works",
     "href": "course/exercises/role-play.html#how-a-session-works",
-    "title": "Role play: should we fund the Bayesian statistics project?",
+    "title": "How to do the role play exercises",
     "section": "",
     "text": "Phase\n90 minutes\n60 minutes\nWhat happens\n\n\n\n\nPrepare\n10\n5\nRead your role card and plan what you want from the meeting.\n\n\nPitch\n5\n5\nThe project lead proposes the project.\n\n\nCommittee meeting\n35\n25\nThe chair runs the discussion. Question the proposal from your role’s point of view.\n\n\nDecision\n10\n5\nThe committee decides to fund the project, refuse it or fund it with conditions, and agrees one sentence of reasons.\n\n\nDebrief\n30\n20\nOut of role, discuss the questions below.",
     "crumbs": [
-      "Exercises",
-      "Role play: should we fund the Bayesian statistics project?"
+      "Role play exercises",
+      "How to do the role play exercises"
     ]
   },
   {
     "objectID": "course/exercises/role-play.html#debrief-questions",
     "href": "course/exercises/role-play.html#debrief-questions",
-    "title": "Role play: should we fund the Bayesian statistics project?",
+    "title": "How to do the role play exercises",
     "section": "",
     "text": "Which arguments persuaded you, and why?\nWhich objections to Bayesian statistics were fair?\nWhat would make the proposal better?",
     "crumbs": [
-      "Exercises",
-      "Role play: should we fund the Bayesian statistics project?"
+      "Role play exercises",
+      "How to do the role play exercises"
     ]
   },
   {
     "objectID": "course/exercises/danlak-intro.html",
     "href": "course/exercises/danlak-intro.html",
-    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "title": "Meeting 1: Bayesian statistics?",
     "section": "",
     "text": "See the role play guide for how the session works.\n\n\nDanlak, a start-up in Lyngby with 12 employees, makes salmiak flavour by precision fermentation. Its engineered yeast strain, which the lab calls Bob, ferments sugar into the flavour compound, along with biomass and a bitter by-product that the marketing team calls “character”. The company was founded after the CEO’s pitch “Liquorice, but make it biotech” went viral.\nDanlak has three bioreactors called Agnes, Hugo and Old Reliable. Old Reliable leaks.\nTwo years of optical density and product measurements from about 40 batches live in a spreadsheet called FINAL_v7_USE_THIS_ONE.xlsx. Nobody has calibrated the optical density meter used for half of them.\n\n\n\nDanlak has signed a contract to supply a Swedish chain of petrol stations, so it needs to scale up. Yields vary from batch to batch, and nobody can say whether the variation comes from Bob, the substrate supplier or Old Reliable.\nThe project lead proposes a six-month Bayesian statistics project: a postdoc, costing about DKK 600,000, would model the fermentations, find out where the variation comes from and predict yields at a larger scale. The same money could instead buy a fourth bioreactor, pay for an influencer campaign, or fix Old Reliable.\n\n\n\nClick on your role to open its card.\n\n\n\n\n\n\nProject lead\n\n\n\n\n\nA recent PhD who is very keen on Bayesian statistics.\n\nYou want: the committee to fund the project.\nYou worry: that nobody will understand what a posterior distribution is.\n\n\n\n\n\n\n\n\n\n\nChair (CEO)\n\n\n\n\n\n\nYou want: a decision before the board meets at lunch.\nYou worry: that the board will ask what the money bought.\n\n\n\n\n\n\n\n\n\n\nAccountant\n\n\n\n\n\n\nYou want: to spend as little as possible, as late as possible.\nYou worry: about the word “postdoc”.\n\n\n\n\n\n\n\n\n\n\nMarketing officer\n\n\n\n\n\n\nYou want: a number for the packaging, such as “37% more flavour”.\nYou worry: that statistics will produce a range instead of a number.\n\n\n\n\n\n\n\n\n\n\nLab scientist\n\n\n\n\n\n\nYou want: to know why some batches fail.\nYou worry: that a model will blame your experiments.\nSecret: your cousin serviced Old Reliable last year.\n\n\n\n\n\n\n\n\n\n\nSoftware engineer\n\n\n\n\n\n\nYou want: code that someone other than its author can run.\nYou worry: that you will end up maintaining the model after the postdoc leaves.\n\n\n\n\n\n\n\n\n\n\nQuality assurance\n\n\n\n\n\n\nYou want: methods that an auditor from the food authority can follow.\nYou worry: that “the computer sampled it” will not satisfy an auditor.\n\n\n\n\n\n\n\n\n\n\nInvestor (optional)\n\n\n\n\n\n\nYou want: to know how it scales.\nYou worry: that you are missing out on whatever you read about on the plane.",
     "crumbs": [
-      "Exercises",
-      "Role play 1: should Danlak fund a Bayesian statistics project?"
+      "Role play exercises",
+      "Meeting 1: Bayesian statistics?"
     ]
   },
   {
     "objectID": "course/exercises/danlak-intro.html#danlak",
     "href": "course/exercises/danlak-intro.html#danlak",
-    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "title": "Meeting 1: Bayesian statistics?",
     "section": "",
     "text": "Danlak, a start-up in Lyngby with 12 employees, makes salmiak flavour by precision fermentation. Its engineered yeast strain, which the lab calls Bob, ferments sugar into the flavour compound, along with biomass and a bitter by-product that the marketing team calls “character”. The company was founded after the CEO’s pitch “Liquorice, but make it biotech” went viral.\nDanlak has three bioreactors called Agnes, Hugo and Old Reliable. Old Reliable leaks.\nTwo years of optical density and product measurements from about 40 batches live in a spreadsheet called FINAL_v7_USE_THIS_ONE.xlsx. Nobody has calibrated the optical density meter used for half of them.",
     "crumbs": [
-      "Exercises",
-      "Role play 1: should Danlak fund a Bayesian statistics project?"
+      "Role play exercises",
+      "Meeting 1: Bayesian statistics?"
     ]
   },
   {
     "objectID": "course/exercises/danlak-intro.html#the-decision",
     "href": "course/exercises/danlak-intro.html#the-decision",
-    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "title": "Meeting 1: Bayesian statistics?",
     "section": "",
     "text": "Danlak has signed a contract to supply a Swedish chain of petrol stations, so it needs to scale up. Yields vary from batch to batch, and nobody can say whether the variation comes from Bob, the substrate supplier or Old Reliable.\nThe project lead proposes a six-month Bayesian statistics project: a postdoc, costing about DKK 600,000, would model the fermentations, find out where the variation comes from and predict yields at a larger scale. The same money could instead buy a fourth bioreactor, pay for an influencer campaign, or fix Old Reliable.",
     "crumbs": [
-      "Exercises",
-      "Role play 1: should Danlak fund a Bayesian statistics project?"
+      "Role play exercises",
+      "Meeting 1: Bayesian statistics?"
     ]
   },
   {
     "objectID": "course/exercises/danlak-intro.html#role-cards",
     "href": "course/exercises/danlak-intro.html#role-cards",
-    "title": "Role play 1: should Danlak fund a Bayesian statistics project?",
+    "title": "Meeting 1: Bayesian statistics?",
     "section": "",
     "text": "Click on your role to open its card.\n\n\n\n\n\n\nProject lead\n\n\n\n\n\nA recent PhD who is very keen on Bayesian statistics.\n\nYou want: the committee to fund the project.\nYou worry: that nobody will understand what a posterior distribution is.\n\n\n\n\n\n\n\n\n\n\nChair (CEO)\n\n\n\n\n\n\nYou want: a decision before the board meets at lunch.\nYou worry: that the board will ask what the money bought.\n\n\n\n\n\n\n\n\n\n\nAccountant\n\n\n\n\n\n\nYou want: to spend as little as possible, as late as possible.\nYou worry: about the word “postdoc”.\n\n\n\n\n\n\n\n\n\n\nMarketing officer\n\n\n\n\n\n\nYou want: a number for the packaging, such as “37% more flavour”.\nYou worry: that statistics will produce a range instead of a number.\n\n\n\n\n\n\n\n\n\n\nLab scientist\n\n\n\n\n\n\nYou want: to know why some batches fail.\nYou worry: that a model will blame your experiments.\nSecret: your cousin serviced Old Reliable last year.\n\n\n\n\n\n\n\n\n\n\nSoftware engineer\n\n\n\n\n\n\nYou want: code that someone other than its author can run.\nYou worry: that you will end up maintaining the model after the postdoc leaves.\n\n\n\n\n\n\n\n\n\n\nQuality assurance\n\n\n\n\n\n\nYou want: methods that an auditor from the food authority can follow.\nYou worry: that “the computer sampled it” will not satisfy an auditor.\n\n\n\n\n\n\n\n\n\n\nInvestor (optional)\n\n\n\n\n\n\nYou want: to know how it scales.\nYou worry: that you are missing out on whatever you read about on the plane.",
     "crumbs": [
-      "Exercises",
-      "Role play 1: should Danlak fund a Bayesian statistics project?"
+      "Role play exercises",
+      "Meeting 1: Bayesian statistics?"
     ]
   },
   {
@@ -1131,7 +1120,7 @@
     "section": "",
     "text": "In the code exercises you fill in unfinished Python functions, and automatic tests tell you whether your code works. This page explains how to set up your computer and how the exercises work.\n\n\nYou need four things:\n\nA terminal for running commands. macOS and Linux come with one; on Windows, use PowerShell.\nA code editor, such as VS Code.\ngit, for downloading the course material and getting updates.\nuv, which installs Python and the Python packages that the course uses.\n\nThen download the course material and install its dependencies:\ngit clone https://github.com/dtu-qmcm/bayesian_statistics_for_computational_biology.git\ncd bayesian_statistics_for_computational_biology\nuv sync\nTo check that everything works, run the tests:\nuv run pytest\npytest should report some skipped tests and no errors.\n\n\n\nEach exercise has a module in src/course_exercises with some unfinished functions, and a test file in tests. An unfinished function has a docstring that says what it should do, and a body that raises NotImplementedError.\nWhile a function is unfinished, pytest skips its tests and says which function each skipped test is waiting for. When you replace the raise NotImplementedError line with your own code, pytest runs that function’s tests and reports whether they pass or fail.\nA typical way to work:\n\nRead the exercise page and the module’s docstring.\nFill in one function.\nRun uv run pytest and read the output.\nIf a test fails, read its code in the tests folder to see what it checks, fix your function and run the tests again.\n\n\n\n\nThe branch solutions contains worked solutions to every exercise. You can read them on GitHub, but try the exercise yourself first.",
     "crumbs": [
-      "Exercises",
+      "Code exercises",
       "How to do the code exercises"
     ]
   },
@@ -1142,7 +1131,7 @@
     "section": "",
     "text": "You need four things:\n\nA terminal for running commands. macOS and Linux come with one; on Windows, use PowerShell.\nA code editor, such as VS Code.\ngit, for downloading the course material and getting updates.\nuv, which installs Python and the Python packages that the course uses.\n\nThen download the course material and install its dependencies:\ngit clone https://github.com/dtu-qmcm/bayesian_statistics_for_computational_biology.git\ncd bayesian_statistics_for_computational_biology\nuv sync\nTo check that everything works, run the tests:\nuv run pytest\npytest should report some skipped tests and no errors.",
     "crumbs": [
-      "Exercises",
+      "Code exercises",
       "How to do the code exercises"
     ]
   },
@@ -1153,7 +1142,7 @@
     "section": "",
     "text": "Each exercise has a module in src/course_exercises with some unfinished functions, and a test file in tests. An unfinished function has a docstring that says what it should do, and a body that raises NotImplementedError.\nWhile a function is unfinished, pytest skips its tests and says which function each skipped test is waiting for. When you replace the raise NotImplementedError line with your own code, pytest runs that function’s tests and reports whether they pass or fail.\nA typical way to work:\n\nRead the exercise page and the module’s docstring.\nFill in one function.\nRun uv run pytest and read the output.\nIf a test fails, read its code in the tests folder to see what it checks, fix your function and run the tests again.",
     "crumbs": [
-      "Exercises",
+      "Code exercises",
       "How to do the code exercises"
     ]
   },
@@ -1164,7 +1153,7 @@
     "section": "",
     "text": "The branch solutions contains worked solutions to every exercise. You can read them on GitHub, but try the exercise yourself first.",
     "crumbs": [
-      "Exercises",
+      "Code exercises",
       "How to do the code exercises"
     ]
   },
@@ -1274,8 +1263,8 @@
     "section": "",
     "text": "Danlak, the company from the role play, has records of which bioreactor ran each batch and whether the batch failed. The module src/course_exercises/probability.py turns these records into a joint probability distribution, JOINT:\n\n\n\nReactor\nFail\nSuccess\n\n\n\n\nAgnes\n0.02\n0.38\n\n\nHugo\n0.03\n0.27\n\n\nOld Reliable\n0.12\n0.18\n\n\n\n\n\n\nThe module src/course_exercises/probability.py contains six unfinished functions, and tests/test_probability.py contains tests that check them. See how to do the code exercises for how to set up and run the tests. The probability topic guide links to explanations of the concepts that the functions use.\n\n\n\n\nFill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return.\nAgnes, Hugo and Old Reliable run 40%, 30% and 30% of Danlak’s batches. What share of the failed batches does each reactor run? Would you blame Old Reliable for Danlak’s failures?",
     "crumbs": [
-      "Exercises",
-      "Exercise: probability with Danlak's batch records"
+      "Code exercises",
+      "Probability with Danlak's batch records"
     ]
   },
   {
@@ -1285,8 +1274,8 @@
     "section": "",
     "text": "Danlak, the company from the role play, has records of which bioreactor ran each batch and whether the batch failed. The module src/course_exercises/probability.py turns these records into a joint probability distribution, JOINT:\n\n\n\nReactor\nFail\nSuccess\n\n\n\n\nAgnes\n0.02\n0.38\n\n\nHugo\n0.03\n0.27\n\n\nOld Reliable\n0.12\n0.18",
     "crumbs": [
-      "Exercises",
-      "Exercise: probability with Danlak's batch records"
+      "Code exercises",
+      "Probability with Danlak's batch records"
     ]
   },
   {
@@ -1296,8 +1285,8 @@
     "section": "",
     "text": "The module src/course_exercises/probability.py contains six unfinished functions, and tests/test_probability.py contains tests that check them. See how to do the code exercises for how to set up and run the tests. The probability topic guide links to explanations of the concepts that the functions use.",
     "crumbs": [
-      "Exercises",
-      "Exercise: probability with Danlak's batch records"
+      "Code exercises",
+      "Probability with Danlak's batch records"
     ]
   },
   {
@@ -1307,8 +1296,8 @@
     "section": "",
     "text": "Fill in the functions in the order they appear in the module, running the tests after each one. Each function’s docstring describes what it should return.\nAgnes, Hugo and Old Reliable run 40%, 30% and 30% of Danlak’s batches. What share of the failed batches does each reactor run? Would you blame Old Reliable for Danlak’s failures?",
     "crumbs": [
-      "Exercises",
-      "Exercise: probability with Danlak's batch records"
+      "Code exercises",
+      "Probability with Danlak's batch records"
     ]
   }
 ]
