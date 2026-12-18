@@ -8,7 +8,8 @@ from jax import numpy as jnp
 
 def get_init_params(key, base, sd):
     def jitter_leaf(key, base_leaf, sd_leaf):
-        return sd_leaf + jax.random.normal(key, shape=base_leaf.shape) * sd_leaf
+        noise = jax.random.normal(key, shape=base_leaf.shape)
+        return base_leaf + noise * sd_leaf
 
     flat_means, treedef = jax.tree.flatten(base)
     keys = jax.random.split(key, num=len(flat_means))

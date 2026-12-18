@@ -1,4 +1,5 @@
 import arviz as az
+import jax
 
 
 def get_idata(states, info, coords=None, dims=None):
@@ -8,5 +9,8 @@ def get_idata(states, info, coords=None, dims=None):
         coords=coords,
         dims=dims,
     )
-    idata.add_groups({"sample_stats": info._asdict()})
+    sample_stats = {
+        k: v for k, v in info._asdict().items() if isinstance(v, jax.Array)
+    }
+    idata.add_groups({"sample_stats": sample_stats})
     return idata
