@@ -14,6 +14,7 @@ os.environ["XLA_FLAGS"] = (
     "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
 )
 
+import logging
 import time
 from functools import partial
 from pathlib import Path
@@ -55,18 +56,7 @@ TRUE_LOG_PARAMETERS = LogParameters(
     log_Y_xs=jnp.log(0.5),
     log_Y_ps=jnp.log(0.8),
 )
-
-
-def log_progress(message: str, log_file: Path) -> None:
-    """Print a timestamped message and append it to a log file.
-
-    :param message: Message to record.
-    :param log_file: Path of the log file.
-    """
-    line = f"{time.strftime('%H:%M:%S')} {message}"
-    print(line, flush=True)
-    with log_file.open("a") as f:
-        f.write(line + "\n")
+logger = logging.getLogger(__name__)
 
 
 def simulate_measurements(
@@ -207,23 +197,28 @@ def plot_timecourses(
 def main() -> None:
     """Simulate measurements, sample the posterior and save the results."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    log_file = OUTPUT_DIR / "progress.log"
-    log_file.write_text("")
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(message)s",
+        datefmt="%H:%M:%S",
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler(OUTPUT_DIR / "progress.log", mode="w"),
+        ],
+    )
     patch_for_shard_map()
     simulation_key, sampling_key = jax.random.split(jax.random.key(SEED))
     observed = simulate_measurements(simulation_key, TRUE_LOG_PARAMETERS)
     np.savetxt(OUTPUT_DIR / "measurements.csv", observed, delimiter=",")
-    log_progress(
+    logger.info(
         f"Simulated measurements with shape {observed.shape}",
-        log_file,
     )
     log_posterior = partial(
         fermentation.get_joint_log_density,
         observed_measurements=observed,
     )
-    log_progress(
+    logger.info(
         f"Sampling {N_CHAIN} chains, {N_WARMUP} warmup and {N_SAMPLE} draws",
-        log_file,
     )
     start = time.time()
     states, info = run_nuts(
@@ -235,7 +230,7 @@ def main() -> None:
         n_warmup=N_WARMUP,
         n_sample=N_SAMPLE,
     )
-    log_progress(f"Finished sampling in {time.time() - start:.0f}s", log_file)
+    logger.info(f"Finished sampling in {time.time() - start:.0f}s")
     idata = az.from_dict(
         posterior=states.position.__dict__,
         sample_stats={
@@ -258,14 +253,13 @@ def main() -> None:
     n_divergent = int(chain_diagnostics["n_divergent"].sum())
     max_rhat = float(az.rhat(idata).to_array().max())
     passed = n_divergent == 0 and max_rhat < 1.01
-    log_progress(
+    logger.info(
         f"Divergent transitions: {n_divergent}, max R-hat: {max_rhat:.3f}, "
         f"diagnostics {'passed' if passed else 'FAILED'}",
-        log_file,
     )
     print(summary[["mean", "sd", "true", "ess_bulk", "r_hat"]])
     plot_timecourses(states.position, observed, OUTPUT_DIR / "timecourses.png")
-    log_progress(f"Saved results in {OUTPUT_DIR}", log_file)
+    logger.info(f"Saved results in {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":
