@@ -53,3 +53,6 @@ line-length = 80
 [tool.ruff.lint]
 extend-select = ["COM812"]
 ignore = ["F722"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
