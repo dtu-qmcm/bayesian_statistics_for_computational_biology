@@ -10,6 +10,15 @@ from jaxtyping import Array, Float, ScalarLike
 
 
 class Parameters(eqx.Module):
+    """Kinetic parameters of a batch fermentation on their natural scale.
+
+    :param mu_max: Maximum specific growth rate (1/h).
+    :param ks: Substrate concentration at half the maximum growth rate (g/L).
+    :param production_rate: Product formed per unit of biomass growth (g/g).
+    :param Y_xs: Biomass yield on substrate (g/g).
+    :param Y_ps: Product yield on substrate (g/g).
+    """
+
     mu_max: Float[Array, ""]
     ks: Float[Array, ""]
     production_rate: Float[Array, ""]
@@ -18,6 +27,11 @@ class Parameters(eqx.Module):
 
 
 class LogParameters(eqx.Module):
+    """Kinetic parameters of a batch fermentation on the log scale.
+
+    Each field log_x holds the natural logarithm of the field x of Parameters.
+    """
+
     log_mu_max: Float[Array, ""]
     log_ks: Float[Array, ""]
     log_production_rate: Float[Array, ""]
