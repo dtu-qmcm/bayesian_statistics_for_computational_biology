@@ -21,7 +21,7 @@ The module `src/course_exercises/od_calibration.py` contains four unfinished fun
 
 ```sh
 uv sync
-uv run pytest -rs
+uv run pytest
 ```
 
 At first pytest skips every test and lists the function each skipped test is waiting for. When you replace a function's `raise NotImplementedError` line with your own code, pytest starts running that function's tests and reports whether they pass or fail.

@@ -45,6 +45,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-rs"
 
 [tool.ruff]
 line-length = 80
