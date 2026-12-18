@@ -1,0 +1,99 @@
+"""TODO"""
+
+import equinox as eqx
+from diffrax import ODETerm, PIDController, SaveAt, Tsit5, diffeqsolve
+from jax import numpy as jnp
+from jaxtyping import Array, Float, ScalarLike
+
+
+class Parameters(eqx.Module):
+    mu_max: Float[Array, ""]
+    ks: Float[Array, ""]
+    production_rate: Float[Array, ""]
+    Y_xs: Float[Array, ""]
+    Y_ps: Float[Array, ""]
+
+
+class LogParameters(eqx.Module):
+    log_mu_max: Float[Array, ""]
+    log_ks: Float[Array, ""]
+    log_production_rate: Float[Array, ""]
+    log_Y_xs: Float[Array, ""]
+    log_Y_ps: Float[Array, ""]
+
+
+def exponentiate_parameters(log_parameters: LogParameters) -> Parameters:
+    """TODO
+
+    :param log_parameters:
+    """
+    return Parameters(
+        mu_max=jnp.exp(log_parameters.log_mu_max),
+        ks=jnp.exp(log_parameters.log_ks),
+        production_rate=jnp.exp(log_parameters.log_production_rate),
+        Y_xs=jnp.exp(log_parameters.log_Y_xs),
+        Y_ps=jnp.exp(log_parameters.log_Y_ps),
+    )
+
+
+def get_monod_rates(
+    substrate_concentration: Float[Array, ""], parameters: Parameters
+) -> tuple[Float[Array, ""], Float[Array, ""], Float[Array, ""]]:
+    """TODO
+
+    :param substrate_concentration:
+    :param parameters:
+    """
+    growth = (parameters.mu_max * substrate_concentration) / (
+        parameters.ks + substrate_concentration
+    )
+    production = parameters.production_rate * growth
+    uptake = growth / parameters.Y_xs + production / parameters.Y_ps
+    return growth, production, uptake
+
+
+def get_monod_derivatives(
+    t: ScalarLike,
+    y: Float[Array, " 3"],
+    args: tuple[Parameters, ScalarLike],
+) -> Float[Array, " 3"]:
+    """TODO
+
+    :param t:
+    :param y:
+    :param args:
+    """
+    parameters, volume = args
+    biomass, substrate, _ = y
+    growth, production, uptake = get_monod_rates(substrate / volume, parameters)
+    return jnp.array(
+        [growth * biomass, -uptake * biomass, production * biomass]
+    )
+
+
+def get_expected_data(
+    parameters: Parameters,
+    y0: Float[Array, " 3"],
+    timepoints: Float[Array, " n_timepoint"],
+    volume: ScalarLike,
+) -> Float[Array, "n_timepoint 3"]:
+    """TODO
+
+    :param parameters:
+    :param y0:
+    :param timepoints:
+    :param volume:
+    """
+    solution = diffeqsolve(
+        terms=ODETerm(get_monod_derivatives),
+        solver=Tsit5(),
+        t0=0.0,
+        t1=timepoints[-1],
+        dt0=0.01,
+        y0=y0,
+        args=(parameters, volume),
+        saveat=SaveAt(ts=timepoints),
+        stepsize_controller=PIDController(rtol=1e-5, atol=1e-7),
+        throw=False,
+    )
+    return solution.ys
