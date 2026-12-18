@@ -267,7 +267,7 @@ Multi-chain MCMC with Blackjax is a bit annoying to do manually so I made some c
 :::
 
 ```{python}
-from blackjax_utils import run_nuts, get_idata
+from teddys_blackjax_utils import run_nuts
 states, info = run_nuts(
     key,
     jax.jit(posterior_log_density),
@@ -275,8 +275,10 @@ states, info = run_nuts(
     n_chain=4,
     n_warmup=200,
     n_sample=200,
-    target_acceptance_rate=0.9,
-    initial_step_size=0.001,
+    warmup_options=dict(
+        target_acceptance_rate=0.9,
+        initial_step_size=0.001,
+    ),
 )
 
 coords = {
@@ -293,7 +295,12 @@ dims = {
     "log_sigma": ["species"],
 }
 
-idata = get_idata(states, info, coords=coords, dims=dims)
+idata = az.from_dict(
+    posterior=states.position,
+    sample_stats={"is_divergent": info.is_divergent},
+    coords=coords,
+    dims=dims,
+)
 n_divergent = idata.sample_stats["is_divergent"].sum().item()
 print(f"Number of divergent transitions: {n_divergent}")
 print(az.summary(idata))

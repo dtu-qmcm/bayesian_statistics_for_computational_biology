@@ -21,9 +21,13 @@ def test_predict_od_vectorised():
 
 def test_get_log_likelihood_matches_scipy():
     expected = norm.logpdf(OD, 0.01 + 0.5 * CONCENTRATION, 0.05).sum()
-    assert od_calibration.get_log_likelihood(OD, CONCENTRATION, 0.01, 0.5, 0.05) == (
-        pytest.approx(expected, rel=1e-5)
-    )
+    assert od_calibration.get_log_likelihood(
+        OD,
+        CONCENTRATION,
+        0.01,
+        0.5,
+        0.05,
+    ) == (pytest.approx(expected, rel=1e-5))
 
 
 def test_get_log_likelihood_prefers_good_fit():
@@ -39,7 +43,8 @@ def test_get_log_prior_matches_scipy():
         + halfnorm.logpdf(0.05, scale=0.1)
     )
     assert od_calibration.get_log_prior(0.01, 0.5, 0.05) == pytest.approx(
-        expected, rel=1e-5
+        expected,
+        rel=1e-5,
     )
 
 
@@ -55,6 +60,10 @@ def test_get_log_posterior_matches_scipy():
         + halfnorm.logpdf(0.05, scale=0.1)
         + norm.logpdf(OD, 0.01 + 0.5 * CONCENTRATION, 0.05).sum()
     )
-    assert od_calibration.get_log_posterior(OD, CONCENTRATION, 0.01, 0.5, 0.05) == (
-        pytest.approx(expected, rel=1e-5)
-    )
+    assert od_calibration.get_log_posterior(
+        OD,
+        CONCENTRATION,
+        0.01,
+        0.5,
+        0.05,
+    ) == (pytest.approx(expected, rel=1e-5))

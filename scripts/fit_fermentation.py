@@ -1,0 +1,161 @@
+"""TODO"""
+
+import os
+
+N_CHAIN = 4
+os.environ["XLA_FLAGS"] = (
+    f"--xla_force_host_platform_device_count={N_CHAIN} "
+    "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
+)
+
+import time
+from functools import partial
+from pathlib import Path
+
+import arviz as az
+import jax
+import numpy as np
+import pandas as pd
+from jax import numpy as jnp
+from teddys_blackjax_utils import patch_for_shard_map, run_nuts
+
+from course_exercises import fermentation
+from course_exercises.monod import (
+    LogParameters,
+    exponentiate_parameters,
+    get_expected_data,
+)
+
+SEED = 1234
+N_WARMUP = 500
+N_SAMPLE = 500
+INIT_SD = 0.1
+OUTPUT_DIR = Path("results") / "fermentation"
+TRUE_LOG_PARAMETERS = LogParameters(
+    log_mu_max=jnp.log(1.5),
+    log_ks=jnp.log(0.25),
+    log_production_rate=jnp.log(0.3),
+    log_Y_xs=jnp.log(0.5),
+    log_Y_ps=jnp.log(0.8),
+)
+
+
+def log_progress(message: str, log_file: Path) -> None:
+    """TODO
+
+    :param message:
+    :param log_file:
+    """
+    line = f"{time.strftime('%H:%M:%S')} {message}"
+    print(line, flush=True)
+    with log_file.open("a") as f:
+        f.write(line + "\n")
+
+
+def simulate_measurements(
+    key: jax.Array,
+    log_parameters: LogParameters,
+) -> jax.Array:
+    """TODO
+
+    :param key:
+    :param log_parameters:
+    :returns:
+    """
+    expected = get_expected_data(
+        exponentiate_parameters(log_parameters),
+        fermentation.Y0,
+        fermentation.TIMEPOINTS,
+        fermentation.VOLUME,
+    )
+    noise = jax.random.normal(key, expected.shape) * fermentation.SIGMA_Y
+    return expected * jnp.exp(noise)
+
+
+def get_chain_diagnostics(idata: az.InferenceData) -> dict[str, np.ndarray]:
+    """TODO
+
+    :param idata:
+    :returns:
+    """
+    stats = idata.sample_stats
+    min_ess = [
+        float(
+            az.ess(idata.posterior.isel(chain=[c])).to_array().min().item(),
+        )
+        for c in range(idata.posterior.sizes["chain"])
+    ]
+    return {
+        "chain": np.arange(idata.posterior.sizes["chain"]),
+        "n_divergent": stats["diverging"].sum("draw").values,
+        "mean_acceptance_rate": stats["acceptance_rate"].mean("draw").values,
+        "mean_n_leapfrog": stats["n_steps"].mean("draw").values,
+        "min_ess_bulk": np.array(min_ess),
+    }
+
+
+def main() -> None:
+    """TODO"""
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    log_file = OUTPUT_DIR / "progress.log"
+    log_file.write_text("")
+    patch_for_shard_map()
+    simulation_key, sampling_key = jax.random.split(jax.random.key(SEED))
+    observed = simulate_measurements(simulation_key, TRUE_LOG_PARAMETERS)
+    np.savetxt(OUTPUT_DIR / "measurements.csv", observed, delimiter=",")
+    log_progress(
+        f"Simulated measurements with shape {observed.shape}",
+        log_file,
+    )
+    log_posterior = partial(
+        fermentation.get_joint_log_density,
+        observed_measurements=observed,
+    )
+    log_progress(
+        f"Sampling {N_CHAIN} chains, {N_WARMUP} warmup and {N_SAMPLE} draws",
+        log_file,
+    )
+    start = time.time()
+    states, info = run_nuts(
+        sampling_key,
+        log_posterior,
+        init_params=fermentation.PRIOR_LOC,
+        init_sd=INIT_SD,
+        n_chain=N_CHAIN,
+        n_warmup=N_WARMUP,
+        n_sample=N_SAMPLE,
+    )
+    log_progress(f"Finished sampling in {time.time() - start:.0f}s", log_file)
+    idata = az.from_dict(
+        posterior=states.position.__dict__,
+        sample_stats={
+            "diverging": info.is_divergent,
+            "acceptance_rate": info.acceptance_rate,
+            "n_steps": info.num_integration_steps,
+        },
+    )
+    idata.to_netcdf(OUTPUT_DIR / "idata.nc")
+    chain_diagnostics = get_chain_diagnostics(idata)
+    pd.DataFrame(chain_diagnostics).to_csv(
+        OUTPUT_DIR / "chain_diagnostics.csv",
+        index=False,
+    )
+    summary = az.summary(idata, kind="all")
+    summary["true"] = [
+        float(getattr(TRUE_LOG_PARAMETERS, name)) for name in summary.index
+    ]
+    summary.to_csv(OUTPUT_DIR / "summary.csv")
+    n_divergent = int(chain_diagnostics["n_divergent"].sum())
+    max_rhat = float(az.rhat(idata).to_array().max())
+    passed = n_divergent == 0 and max_rhat < 1.01
+    log_progress(
+        f"Divergent transitions: {n_divergent}, max R-hat: {max_rhat:.3f}, "
+        f"diagnostics {'passed' if passed else 'FAILED'}",
+        log_file,
+    )
+    print(summary[["mean", "sd", "true", "ess_bulk", "r_hat"]])
+    log_progress(f"Saved results in {OUTPUT_DIR}", log_file)
+
+
+if __name__ == "__main__":
+    main()

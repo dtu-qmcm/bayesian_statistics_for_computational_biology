@@ -2,7 +2,15 @@
 
 This is a course about Bayesian statistics, targeted at computational biologists
 
+The course is on <kurser.dtu.dk> [here](https://kurser.dtu.dk/course/2026-2027/29910).
+
 The course takes place over the first three weeks of January 2027 at DTU building 220. If you are taking or want to take that course, congratulations you are in the right place! If not, you may still find something interesting here!
+
+## Location
+
+The course takes place in DTU building 220 on the ground floor, in room 111D (mornings) and 107D (afternoons).
+
+You are also welcome to participate remotely via video call. For this you can use the outlook events' teams links. [Email Teddy](mailto:tedgro@dtu.dk) if you would like an outlook invite.
 
 ## Learning objectives
 
@@ -21,6 +29,11 @@ Here are some more detailed learning objectives:
 - Independently plan, implement and write up a project involving Bayesian statistics
 - Contribute to making computational Bayesian statistics better 
 
+## Timetable
+
+See [here](timetable.md).
+
 ## How to pass the course
 
 See the [assessment guide page](assessment.md).
+
