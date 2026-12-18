@@ -1,8 +1,8 @@
 resource_path: ["../"]
 bibliography: bibliography.bib
 citestyle: ieee.csl
-reference-location: margin
-toc: true
+reference-location: document
+toc: false
 execute:
   freeze: auto
 # filters:
@@ -54,7 +54,7 @@ website:
         - course/index.md
         - course/timetable.md
         - course/assessment.md
-      - section: "Theory"
+      - section: "Topic guides"
         contents:
         - course/probability.md
         - course/statistics.md
@@ -93,4 +93,3 @@ format:
     theme: cosmo
     embed-resources: true
     include-in-header: mathjax.html
-  ipynb: default
