@@ -38,7 +38,7 @@
 
 - [Posterior predictive distribution](https://en.wikipedia.org/wiki/Posterior_predictive_distribution)
 - [Prior vs posterior predictive distribution](https://en.wikipedia.org/wiki/Posterior_predictive_distribution#Prior_vs._posterior_predictive_distribution)
-- [Posterior predictive checks in ArviZ](https://python.arviz.org/en/stable/api/generated/arviz.plot_ppc.html)
+- [Posterior predictive checks in ArviZ](https://python.arviz.org/en/v0.21.0/api/generated/arviz.plot_ppc.html)
 
 ## Getting posterior samples
 

@@ -85,7 +85,7 @@ Normalising flows [try flowMC](https://flowmc.readthedocs.io/en/main/)
 
 ### Analysing and diagnosing fits
 
-[Arviz](https://python.arviz.org/en/stable/) is a nice library for storing and analysing MCMC output. We use it a lot in this course.
+[Arviz](https://python.arviz.org/en/v0.21.0/) is a nice library for storing and analysing MCMC output. We use it a lot in this course.
 
 
 ### Plotting
