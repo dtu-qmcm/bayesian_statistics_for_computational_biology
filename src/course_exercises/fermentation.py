@@ -42,11 +42,18 @@ def get_log_likelihood(
     observed_measurements: Float[Array, "n_timepoint 3"],
     expected_measurements: Float[Array, "n_timepoint 3"],
 ) -> Float[Array, ""]:
-    """TODO
+    """Get the log likelihood for an array of measurements.
 
-    :param observed_measurements:
-    :param expected_measurements:
-    :returns:
+    The array contains measured amounts of biomass, substrate and product at
+    each timepoint. The logarithm of each measurement has a normal
+    distribution with location equal to the logarithm of its expected value
+    and scale SIGMA_Y.
+
+    :param observed_measurements: Array of observed measurements with shape
+        (n_timepoint, 3).
+    :param expected_measurements: Array of expected measurements with shape
+        (n_timepoint, 3).
+    :returns: The total log likelihood, as a single number.
     """
     raise NotImplementedError
 
