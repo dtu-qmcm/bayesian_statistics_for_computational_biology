@@ -131,7 +131,7 @@ We'll go through some diagnostics using [arviz](https://python.arviz.org).
 
 Step one is to load some data. Rather than going through a whole modelling
 workflow, we'll just take one of the example MCMC outputs that arviz provides
-via the function [`load_arviz_data`](https://python.arviz.org/en/stable/api/
+via the function [`load_arviz_data`](https://python.arviz.org/en/v0.21.0/api/
 generated/arviz.load_arviz_data.html).
 
 This particular MCMC output has to do with measurements of soil radioactivity in
